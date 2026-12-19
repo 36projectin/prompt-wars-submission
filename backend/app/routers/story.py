@@ -204,27 +204,29 @@ def run_leakage_check(
             tier_violations.append(item)
             offending_items.append({"check": "tier", **item})
 
-    # (b) 5-gram overlap scan against ALL disallowed evidence texts.
-    # For `private` evidence we apply zero tolerance; for non-private disallowed items
-    # (e.g. `team` items on a `public` story) we ignore 5-grams that also appear verbatim
-    # in the user's explicitly `allowed` evidence so shared public project names don't false-positive.
-    story_ngrams = _build_ngrams(_tokenize(story_text), 5)
-    allowed_ngrams: set[tuple[str, ...]] = set()
-    if story_ngrams and allowed_evidence:
+    # (b) 5-gram overlap scan against private evidence text (zero tolerance),
+    # and 6-gram overlap against non-private disallowed (e.g. `team`) items so shared
+    # project titles like "the on call runbook refresh" don't false-positive while any
+    # copied sentence or private phrase is still blocked.
+    story_tokens = _tokenize(story_text)
+    story_ngrams_5 = _build_ngrams(story_tokens, 5)
+    story_ngrams_6 = _build_ngrams(story_tokens, 6)
+    allowed_ngrams_6: set[tuple[str, ...]] = set()
+    if story_ngrams_6 and allowed_evidence:
         for aev in allowed_evidence:
-            allowed_ngrams |= _build_ngrams(_tokenize(aev.text), 5)
+            allowed_ngrams_6 |= _build_ngrams(_tokenize(aev.text), 6)
     seen_ngrams: set[tuple[str, str]] = set()
-    if story_ngrams:
+    if story_ngrams_5:
         for ev in disallowed_evidence:
             if len(ngram_violations) >= _MAX_VIOLATIONS_PER_CHECK:
                 break
-            ev_ngrams = _build_ngrams(_tokenize(ev.text), 5)
-            candidate_story_ngrams = (
-                story_ngrams
-                if str(ev.privacy_tier).strip().lower() == "private"
-                else (story_ngrams - allowed_ngrams)
-            )
-            overlap = sorted(candidate_story_ngrams & ev_ngrams)
+            is_private = str(ev.privacy_tier).strip().lower() == "private"
+            if is_private:
+                ev_ngrams = _build_ngrams(_tokenize(ev.text), 5)
+                overlap = sorted(story_ngrams_5 & ev_ngrams)
+            else:
+                ev_ngrams = _build_ngrams(_tokenize(ev.text), 6)
+                overlap = sorted((story_ngrams_6 - allowed_ngrams_6) & ev_ngrams)
             for gram in overlap:
                 phrase = " ".join(gram)
                 key = (phrase, ev.id)

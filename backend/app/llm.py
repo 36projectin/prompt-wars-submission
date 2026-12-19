@@ -251,7 +251,7 @@ def label_journal_entries_by_month(
 
     all_labels: dict[str, dict[str, Any]] = {}
     for month in sorted(by_month.keys()):
-        entries = by_month[month]
+        entries = sorted(by_month[month], key=lambda x: (x.timestamp, x.id))
         valid_ids = {e.id for e in entries}
         payload = [
             {

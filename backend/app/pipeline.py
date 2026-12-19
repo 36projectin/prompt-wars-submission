@@ -121,8 +121,9 @@ def _persist_metrics_and_gaps(
     gap_results = detect_gaps(evidences, min_gap_days=min_gap_days)
     gap_rows: list[Gap] = []
     for gr in gap_results:
+        gap_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{dataset_id}|gap|{gr.source_type}|{gr.start.isoformat()}|{gr.end.isoformat()}"))
         grow = Gap(
-            id=str(uuid.uuid4()),
+            id=gap_id,
             dataset_id=dataset_id,
             start=gr.start,
             end=gr.end,
@@ -186,11 +187,16 @@ def run_pipeline(
 
             evidence_rows: list[Evidence] = []
             counts_by_type: dict[str, int] = {}
-            for filename, content in files:
+            seen_ev_keys: dict[str, int] = {}
+            for filename, content in sorted(files, key=lambda pair: pair[0]):
                 parsed = parse_file(content, filename)
                 for p in parsed:
+                    base_key = f"{dataset_id}|{p.source_file}|{p.source_type}|{p.timestamp.isoformat()}|{p.locator}|{p.text[:160]}"
+                    occ = seen_ev_keys.get(base_key, 0)
+                    seen_ev_keys[base_key] = occ + 1
+                    det_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{base_key}#{occ}"))
                     ev = Evidence(
-                        id=p.id,
+                        id=det_id,
                         dataset_id=dataset_id,
                         source_file=p.source_file,
                         source_type=p.source_type,

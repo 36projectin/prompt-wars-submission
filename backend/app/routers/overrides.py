@@ -196,12 +196,11 @@ def _recompute_insight(
         if set(months).intersection(set(g.months or []))
     ]
     direct_payload = [
-        {"id": ov.id, "text": ov.user_text, "scope": "direct_override"}
+        {"text": ov.user_text, "scope": "direct_override"}
         for ov in direct_overrides
     ]
     related_payload = [
         {
-            "id": ov.id,
             "target_insight_id": ov.target_insight_id,
             "text": ov.user_text,
             "scope": "related_user_context",

@@ -1,28 +1,1513 @@
 {
-  "d442352c02cafb0fcaccdbd4cabf644be82429174028162880990bf60c19bbfa": {
+  "3a4fad0ed4de9af6bbf7b5b0086295e3177993852709e4e3a2cf1ec1f12be6d2": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:21Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "47456768-b51b-5cd4-9179-f31fc07331b4",
+          "energy": 2,
+          "themes": [
+            "fresh start",
+            "optimism",
+            "mentoring"
+          ]
+        },
+        {
+          "evidence_id": "74e2cd02-3791-5145-aba4-cab75b164764",
+          "energy": 1,
+          "themes": [
+            "sprint planning",
+            "clear scope",
+            "momentum"
+          ]
+        },
+        {
+          "evidence_id": "e3d6c4e7-8a96-5d53-a168-aedf369278ff",
+          "energy": 2,
+          "themes": [
+            "architecture",
+            "deep work",
+            "writing rfc"
+          ]
+        },
+        {
+          "evidence_id": "4950adc8-ef01-5fc4-ac29-f4aa36471730",
+          "energy": 2,
+          "themes": [
+            "project kickoff",
+            "team energy",
+            "leadership"
+          ]
+        },
+        {
+          "evidence_id": "d8dd9089-7fdd-593b-bfcc-48f22c7adf80",
+          "energy": 2,
+          "themes": [
+            "mentoring",
+            "design review",
+            "pride"
+          ]
+        },
+        {
+          "evidence_id": "6ef28828-a74e-5a20-b43f-f5318a6235b9",
+          "energy": 1,
+          "themes": [
+            "rest",
+            "outdoor walk",
+            "steady"
+          ]
+        },
+        {
+          "evidence_id": "fb79e74a-4d53-5db2-8736-b57c30b3e4b8",
+          "energy": 1,
+          "themes": [
+            "architecture review",
+            "healthy debate",
+            "collaboration"
+          ]
+        },
+        {
+          "evidence_id": "42cf4b17-328b-521f-84c5-ed7476aa44fc",
+          "energy": 2,
+          "themes": [
+            "coding",
+            "refactoring",
+            "small win"
+          ]
+        },
+        {
+          "evidence_id": "3fb3e89a-e5f5-5993-b919-577c5282e655",
+          "energy": 1,
+          "themes": [
+            "side project",
+            "infrastructure",
+            "collaboration"
+          ]
+        },
+        {
+          "evidence_id": "556c1271-2c97-56ba-a585-4238e7a05de9",
+          "energy": 1,
+          "themes": [
+            "month wrap",
+            "balance",
+            "steady progress"
+          ]
+        }
+      ]
+    }
+  },
+  "e70dba11051781f428916836988c89349e1b368516ef3ad940398f15d19f3eda": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:26Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "75dbbb58-5022-507a-bb3d-81a9fa4d2997",
+          "energy": 1,
+          "themes": [
+            "mentoring",
+            "documentation",
+            "on-call improvement"
+          ]
+        },
+        {
+          "evidence_id": "c15e33c7-9589-5ffc-b50e-84054e5eb41d",
+          "energy": 1,
+          "themes": [
+            "debugging",
+            "testing",
+            "engineering"
+          ]
+        },
+        {
+          "evidence_id": "b7b1f336-c9fa-552c-976c-1fa32c7c86c4",
+          "energy": 2,
+          "themes": [
+            "rest",
+            "weekend reset",
+            "wellbeing"
+          ]
+        },
+        {
+          "evidence_id": "23faf32d-13ae-5559-9e7d-ac84c2bef3d4",
+          "energy": 1,
+          "themes": [
+            "alignment",
+            "planning",
+            "product sync"
+          ]
+        },
+        {
+          "evidence_id": "8b2dd67e-4049-5693-9d10-22d914c48d13",
+          "energy": 2,
+          "themes": [
+            "work life balance",
+            "gratitude",
+            "pacing"
+          ]
+        },
+        {
+          "evidence_id": "f363059a-d0ff-5786-9ff2-5baf3365f0af",
+          "energy": 1,
+          "themes": [
+            "momentum",
+            "load testing",
+            "progress"
+          ]
+        },
+        {
+          "evidence_id": "260b79ed-7d2a-5dfe-a5f4-abdc3bcea607",
+          "energy": 1,
+          "themes": [
+            "focus",
+            "clarity",
+            "rfc writing"
+          ]
+        },
+        {
+          "evidence_id": "a5db371f-7faa-5427-aa90-6406985bafa1",
+          "energy": 2,
+          "themes": [
+            "shipping",
+            "pride",
+            "demo success"
+          ]
+        },
+        {
+          "evidence_id": "7a6165c8-2cf5-586a-bafe-954b16100321",
+          "energy": 2,
+          "themes": [
+            "completion",
+            "steady energy",
+            "q1 close"
+          ]
+        }
+      ]
+    }
+  },
+  "cabc53dd07305d72195cced8078b70f3655c7659d57acc68db5be42e34cfbb61": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:30Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "a7dde4e4-6862-50ca-8863-8ba9d5637704",
+          "energy": 1,
+          "themes": [
+            "calm start",
+            "wide open week"
+          ]
+        },
+        {
+          "evidence_id": "4b5ad1df-c86c-50d5-887b-1610bd88aed6",
+          "energy": -1,
+          "themes": [
+            "unexpected fatigue",
+            "low concentration"
+          ]
+        },
+        {
+          "evidence_id": "ce36db57-a339-579a-8901-372a3015a863",
+          "energy": 0,
+          "themes": [
+            "calm schedule",
+            "weekend mood dip"
+          ]
+        },
+        {
+          "evidence_id": "d4745e1c-a8cd-537a-9884-a30af67a14ed",
+          "energy": -2,
+          "themes": [
+            "low energy",
+            "irritability",
+            "brain fog"
+          ]
+        },
+        {
+          "evidence_id": "e302490b-9a41-5f07-a349-8335f761e490",
+          "energy": -2,
+          "themes": [
+            "bad sleep",
+            "fatigue",
+            "low mood"
+          ]
+        },
+        {
+          "evidence_id": "ab1556db-f658-586d-8009-253585489833",
+          "energy": -1,
+          "themes": [
+            "atlas auth",
+            "legacy sessions",
+            "tedious compliance"
+          ]
+        },
+        {
+          "evidence_id": "1fae3a5f-4dd1-519f-93dc-d2fd4d13c188",
+          "energy": -1,
+          "themes": [
+            "light schedule",
+            "low battery"
+          ]
+        },
+        {
+          "evidence_id": "5b869ac9-9c59-5b71-8465-65b3b6e231a3",
+          "energy": -2,
+          "themes": [
+            "sunday slump",
+            "flat mood",
+            "social withdrawal"
+          ]
+        },
+        {
+          "evidence_id": "e5b486a8-09cf-5bb6-91fe-9353b1d3eb0a",
+          "energy": -2,
+          "themes": [
+            "short fuse",
+            "frustration",
+            "exhaustion"
+          ]
+        },
+        {
+          "evidence_id": "c16d5c65-83e2-555c-b58f-310bdff05f47",
+          "energy": -1,
+          "themes": [
+            "brain static",
+            "autopilot",
+            "weekend countdown"
+          ]
+        },
+        {
+          "evidence_id": "07fd86f3-2214-5e76-85a6-0998ceed9815",
+          "energy": 0,
+          "themes": [
+            "atlas auth shipped",
+            "relief",
+            "emotional numbness"
+          ]
+        }
+      ]
+    }
+  },
+  "89bdb9755d67c9e5fbc5874fb16b461b76743b30565ced8cdb1026eafa2a6868": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:34Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "ff321b02-a134-51b0-89ef-5a4a8974308e",
+          "energy": 1,
+          "themes": [
+            "slow morning",
+            "tension release",
+            "march recovery"
+          ]
+        },
+        {
+          "evidence_id": "874c7090-31dc-523c-ad7b-4a97ac42a870",
+          "energy": 2,
+          "themes": [
+            "observability kickoff",
+            "project excitement",
+            "slo dashboards"
+          ]
+        },
+        {
+          "evidence_id": "4906b406-0f74-5565-b01d-11717e193848",
+          "energy": 2,
+          "themes": [
+            "spring mood",
+            "better sleep",
+            "seasonal lift"
+          ]
+        },
+        {
+          "evidence_id": "9ebf646e-d141-5d09-b1b5-4c57ce28006e",
+          "energy": 1,
+          "themes": [
+            "pottery class",
+            "low stakes",
+            "weekend hobby"
+          ]
+        },
+        {
+          "evidence_id": "1b594d9b-27ef-5fa8-bae4-944fe1db0f4f",
+          "energy": 2,
+          "themes": [
+            "engineering flow",
+            "opentelemetry",
+            "sharp mind"
+          ]
+        },
+        {
+          "evidence_id": "5aba8b8e-aa55-5704-b718-3acf5fb4c0b4",
+          "energy": 1,
+          "themes": [
+            "runbooks done",
+            "pager reduction",
+            "closure"
+          ]
+        },
+        {
+          "evidence_id": "d2287a6f-6bc2-5871-9cd3-c8fa7b972ebf",
+          "energy": 2,
+          "themes": [
+            "team mentoring",
+            "career growth",
+            "rewading coaching"
+          ]
+        },
+        {
+          "evidence_id": "c043f546-8aa6-54e1-8664-9be8cdeb7fe3",
+          "energy": 2,
+          "themes": [
+            "balanced week",
+            "no dread",
+            "course correction"
+          ]
+        },
+        {
+          "evidence_id": "6c14f0b4-e80e-500d-a3bb-f7f46b7ae0e2",
+          "energy": 1,
+          "themes": [
+            "architecture planning",
+            "caresync v3",
+            "sanity protection"
+          ]
+        }
+      ]
+    }
+  },
+  "9b0511e5d921073ea2906d649391f6f0ae6b7475ff074f1de9e28e3034869fcd": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:38Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "4ce034d3-f295-5092-a1cb-23edfdbf6cae",
+          "energy": 2,
+          "themes": [
+            "optimism",
+            "rest",
+            "routines"
+          ]
+        },
+        {
+          "evidence_id": "bdc32b9f-eb18-51e5-a3a6-27b1739df9ec",
+          "energy": 1,
+          "themes": [
+            "project kickoff",
+            "caresync",
+            "planning"
+          ]
+        },
+        {
+          "evidence_id": "320212ae-f802-57eb-8970-635c0bed7252",
+          "energy": 1,
+          "themes": [
+            "design alignment",
+            "collaboration",
+            "complexity"
+          ]
+        },
+        {
+          "evidence_id": "f510ab52-797f-516c-8e80-ea2661c6ccea",
+          "energy": 2,
+          "themes": [
+            "deep work",
+            "productivity",
+            "engineering"
+          ]
+        },
+        {
+          "evidence_id": "a7207e1e-21b3-53e0-b217-55e39cbcca64",
+          "energy": 0,
+          "themes": [
+            "scope creep",
+            "boundaries",
+            "teamwork"
+          ]
+        },
+        {
+          "evidence_id": "f38dc0d2-8c43-52c9-ae66-1ab4accd3ba5",
+          "energy": 2,
+          "themes": [
+            "observability",
+            "dashboards",
+            "empowerment"
+          ]
+        },
+        {
+          "evidence_id": "b477323e-2784-531a-9c70-c052980bb990",
+          "energy": 1,
+          "themes": [
+            "busy schedule",
+            "control",
+            "design freeze"
+          ]
+        },
+        {
+          "evidence_id": "f34a85bf-23f0-5215-a64d-39e02b4d3746",
+          "energy": 2,
+          "themes": [
+            "hike",
+            "nature",
+            "relaxation"
+          ]
+        },
+        {
+          "evidence_id": "ba1cf9a7-6509-5edb-9d0b-2b9d093e4a66",
+          "energy": 1,
+          "themes": [
+            "monthly wrap",
+            "steady note",
+            "planning"
+          ]
+        }
+      ]
+    }
+  },
+  "59069ddafb210ecfdc41ee7330968c0d094a96f7cc23c07946a9f391caed5318": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:42Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "39cc029e-8be9-500e-9e6f-dc4c3624cd03",
+          "energy": 0,
+          "themes": [
+            "blank month",
+            "observability wrap",
+            "july fast pace"
+          ]
+        },
+        {
+          "evidence_id": "0eda2e31-d540-52f8-809f-747373efcc73",
+          "energy": 1,
+          "themes": [
+            "quiet weekend",
+            "holiday pause",
+            "relaxation"
+          ]
+        },
+        {
+          "evidence_id": "34277619-66ac-5dda-bfe1-ce1f193a5216",
+          "energy": 1,
+          "themes": [
+            "caresync v3",
+            "feature freeze",
+            "picking up tempo"
+          ]
+        },
+        {
+          "evidence_id": "bcf37d8d-3824-5ae7-a1d3-ab896e68fd7e",
+          "energy": -1,
+          "themes": [
+            "hipaa audit",
+            "context switching",
+            "compliance stress"
+          ]
+        },
+        {
+          "evidence_id": "c1a7885f-6c01-5390-982e-1500b75b3a39",
+          "energy": 1,
+          "themes": [
+            "pairing success",
+            "race condition",
+            "relief"
+          ]
+        },
+        {
+          "evidence_id": "daff6630-e5bb-59ca-9f84-6403a0338b92",
+          "energy": -1,
+          "themes": [
+            "restless sunday",
+            "slack habit",
+            "boundary struggle"
+          ]
+        },
+        {
+          "evidence_id": "867971d8-0e61-57d5-acbc-1914218060ae",
+          "energy": 0,
+          "themes": [
+            "pilot walkthrough",
+            "ux rough edges",
+            "added pressure"
+          ]
+        },
+        {
+          "evidence_id": "9188bbe2-983e-58bf-817a-46c589d50e6d",
+          "energy": -1,
+          "themes": [
+            "august preparation",
+            "release push",
+            "lowering expectations"
+          ]
+        },
+        {
+          "evidence_id": "8d69373a-4269-542b-bc51-eed789da897e",
+          "energy": 0,
+          "themes": [
+            "holding steady",
+            "team tension",
+            "end of july"
+          ]
+        }
+      ]
+    }
+  },
+  "7554888c55b5dc46ec5679b9f3e8dc6e84549136deba7f4b657685ebed267db2": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:47Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "374a75be-eeb2-5c2d-8829-db4442a0922d",
+          "energy": 0,
+          "themes": [
+            "release push",
+            "war room",
+            "busy pace"
+          ]
+        },
+        {
+          "evidence_id": "9dab062f-f361-51b9-988e-4bbe0ac77df7",
+          "energy": -1,
+          "themes": [
+            "late night",
+            "migration timeout",
+            "exhaustion"
+          ]
+        },
+        {
+          "evidence_id": "aeb73e69-441d-503a-adc3-6e1bb62ca840",
+          "energy": -1,
+          "themes": [
+            "weekend work",
+            "regression testing",
+            "fatigue"
+          ]
+        },
+        {
+          "evidence_id": "7529182b-dd60-5e9a-bff6-a081aec7765f",
+          "energy": -2,
+          "themes": [
+            "blocker triage",
+            "constant interruption",
+            "burnout"
+          ]
+        },
+        {
+          "evidence_id": "2e2b149c-bd45-500d-9d4d-5b3ff46e50cd",
+          "energy": -1,
+          "themes": [
+            "apac handoff",
+            "late evenings",
+            "espresso"
+          ]
+        },
+        {
+          "evidence_id": "9401887b-65a8-54fb-89f1-d3cc0b77cac9",
+          "energy": -2,
+          "themes": [
+            "team tension",
+            "conflict resolution",
+            "stress"
+          ]
+        },
+        {
+          "evidence_id": "a704bfd2-be19-5ba8-a812-a9370beea89c",
+          "energy": 0,
+          "themes": [
+            "hipaa audit",
+            "milestone cleared",
+            "underwhelming pause"
+          ]
+        },
+        {
+          "evidence_id": "d21ff918-3c7f-5e8d-949c-42ddd0b3a1bf",
+          "energy": -2,
+          "themes": [
+            "weekend work",
+            "migration shadow",
+            "physical toll"
+          ]
+        },
+        {
+          "evidence_id": "e516175a-5130-5c87-b723-abd157e2e1ba",
+          "energy": 1,
+          "themes": [
+            "adrenaline",
+            "final stretch",
+            "shipping soon"
+          ]
+        },
+        {
+          "evidence_id": "c5bda104-0c6e-5782-ac78-80bac944b4e6",
+          "energy": -2,
+          "themes": [
+            "august blur",
+            "overwork",
+            "social isolation"
+          ]
+        }
+      ]
+    }
+  },
+  "1f5520318035dd8d1bef8872bda8ddecc41d882691b27e7f92cf8593c0371dea": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:51Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "0cb4a15b-5cc6-5cc7-a784-db9b89274590",
+          "energy": -1,
+          "themes": [
+            "cutover jitters",
+            "late night checks",
+            "pagerduty anxiety"
+          ]
+        },
+        {
+          "evidence_id": "04721b99-1fc0-552c-a03a-8744044e1405",
+          "energy": -2,
+          "themes": [
+            "exhausted",
+            "empty tank",
+            "decision fatigue"
+          ]
+        },
+        {
+          "evidence_id": "68998273-6489-5324-baad-4d46488d9bfe",
+          "energy": -1,
+          "themes": [
+            "caresync shipped",
+            "team pride",
+            "hollowed out"
+          ]
+        },
+        {
+          "evidence_id": "72128fe1-c96e-5a2c-a801-6fc785b2941f",
+          "energy": -2,
+          "themes": [
+            "post launch crash",
+            "incident bridge",
+            "burned out"
+          ]
+        },
+        {
+          "evidence_id": "83838e87-d148-52f4-b63a-0bf67231ed93",
+          "energy": -2,
+          "themes": [
+            "hypercare slog",
+            "escalation calls",
+            "automation"
+          ]
+        },
+        {
+          "evidence_id": "97d193c8-f6ec-5544-aba6-613db0f3118a",
+          "energy": -2,
+          "themes": [
+            "questioning pace",
+            "leadership toll",
+            "health cost"
+          ]
+        },
+        {
+          "evidence_id": "bf6893ab-3218-58b2-b4e5-bc0005c05f0e",
+          "energy": -2,
+          "themes": [
+            "weekend patch",
+            "quiet resentment",
+            "deployment burn"
+          ]
+        },
+        {
+          "evidence_id": "f6b6d00c-a46c-501b-a76f-a29ecddad2b9",
+          "energy": -2,
+          "themes": [
+            "low mood",
+            "sleep deprived",
+            "running on fumes"
+          ]
+        },
+        {
+          "evidence_id": "b2a96e4c-4a26-5c17-973e-f94f5a1beb21",
+          "energy": -1,
+          "themes": [
+            "booked pto",
+            "october escape",
+            "routine fatigue"
+          ]
+        },
+        {
+          "evidence_id": "8343afb3-3320-5e94-9d7e-2115537306f6",
+          "energy": -2,
+          "themes": [
+            "september low point",
+            "emotional exhaustion",
+            "stabilizing"
+          ]
+        }
+      ]
+    }
+  },
+  "3f53f3c18f41a86009defad8993ee2230364fed5aeb0546cb1132077d3e11cc8": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:55Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "c04634fb-96df-581a-95a7-6dcd3ee2681a",
+          "energy": 1,
+          "themes": [
+            "work handoff",
+            "boundary setting",
+            "trip prep"
+          ]
+        },
+        {
+          "evidence_id": "137a5c5c-b8f3-5712-a1a9-c9744c446134",
+          "energy": 2,
+          "themes": [
+            "travel",
+            "relaxation",
+            "stress relief"
+          ]
+        },
+        {
+          "evidence_id": "1dc058fb-8659-52e8-9b19-e26f4f44bad8",
+          "energy": 1,
+          "themes": [
+            "family dinner",
+            "recovery investment",
+            "budget impact"
+          ]
+        },
+        {
+          "evidence_id": "d65c82d5-5ac3-57cd-a956-d545e33e588a",
+          "energy": 1,
+          "themes": [
+            "home office",
+            "ergonomics",
+            "investment"
+          ]
+        },
+        {
+          "evidence_id": "e0166f3a-8eec-54f6-bda9-9e94e6833d31",
+          "energy": 2,
+          "themes": [
+            "project completion",
+            "satisfaction",
+            "mood recovery"
+          ]
+        },
+        {
+          "evidence_id": "c8d8d4f3-fe98-5b4e-adf9-a11c333803a8",
+          "energy": 1,
+          "themes": [
+            "creative work",
+            "prototype",
+            "low politics"
+          ]
+        },
+        {
+          "evidence_id": "c1edb1d3-1646-51a7-a39d-dcacdc248979",
+          "energy": 2,
+          "themes": [
+            "healthy boundaries",
+            "exercise",
+            "good sleep"
+          ]
+        },
+        {
+          "evidence_id": "bffe3191-d3e6-5878-b733-2b0a293f5106",
+          "energy": 2,
+          "themes": [
+            "therapy",
+            "wellness weekend",
+            "gratitude"
+          ]
+        },
+        {
+          "evidence_id": "bcd07e5c-9171-5f95-a0d3-38c41ba21798",
+          "energy": 2,
+          "themes": [
+            "monthly reflection",
+            "rest restored",
+            "mental clarity"
+          ]
+        }
+      ]
+    }
+  },
+  "7be6ac6f84f18d503e9507d31e053cea108f44da10dae02010c7e8ac20313b49": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:00:59Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "1c03b578-4c85-5763-b15a-78af3edc6880",
+          "energy": 1,
+          "themes": [
+            "steady groove",
+            "predictable work",
+            "good pace"
+          ]
+        },
+        {
+          "evidence_id": "9a6b9608-fe1d-5b8f-a259-021a8c36e58d",
+          "energy": 2,
+          "themes": [
+            "mentoring joy",
+            "team growth",
+            "proud"
+          ]
+        },
+        {
+          "evidence_id": "402d0253-cc7a-5578-907a-1f037860adb5",
+          "energy": 1,
+          "themes": [
+            "roadmap planning",
+            "recovery buffers",
+            "strategic vision"
+          ]
+        },
+        {
+          "evidence_id": "5b7b4678-9f97-59e3-b6ba-cb93cfbae301",
+          "energy": 2,
+          "themes": [
+            "quiet focus",
+            "prototyping",
+            "sharp mind"
+          ]
+        },
+        {
+          "evidence_id": "1011fbb0-d28c-5b66-ac5c-58a275849b61",
+          "energy": 1,
+          "themes": [
+            "boundaries",
+            "work life balance",
+            "no heroics"
+          ]
+        },
+        {
+          "evidence_id": "8db20406-0787-540c-8df7-cb7cda45e94c",
+          "energy": 1,
+          "themes": [
+            "project complete",
+            "sustainable pace",
+            "no overtime"
+          ]
+        },
+        {
+          "evidence_id": "c96d7bd7-906e-5ef5-bd4f-15460e2d4033",
+          "energy": 2,
+          "themes": [
+            "grateful mindset",
+            "grounded",
+            "reflection"
+          ]
+        },
+        {
+          "evidence_id": "ceb51cc9-7739-513a-b336-006b1c991b29",
+          "energy": 2,
+          "themes": [
+            "holiday weekend",
+            "family time",
+            "disconnecting"
+          ]
+        }
+      ]
+    }
+  },
+  "470e5c77bb4de1b11b7413eb0361490de224d157ee521f1bcae460760251eb92": {
+    "schema": "MonthlyJournalSignalsResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:03Z",
+    "value": {
+      "signals": [
+        {
+          "evidence_id": "037cfebb-d401-5992-acd5-77059d8b729d",
+          "energy": 1,
+          "themes": [
+            "calm december",
+            "gentle calendar",
+            "winding down"
+          ]
+        },
+        {
+          "evidence_id": "6b455986-2456-5432-9f88-088bdf12db33",
+          "energy": 2,
+          "themes": [
+            "mobile demo",
+            "win",
+            "lighthearted"
+          ]
+        },
+        {
+          "evidence_id": "54b0627f-06b2-5bbd-abdc-f526d01b3d4c",
+          "energy": 2,
+          "themes": [
+            "prototype finished",
+            "clean edges",
+            "accomplishment"
+          ]
+        },
+        {
+          "evidence_id": "9c963d43-28ea-5ad8-b209-3866a80959a3",
+          "energy": 0,
+          "themes": [
+            "retro thoughts",
+            "reflection",
+            "journal notes"
+          ]
+        },
+        {
+          "evidence_id": "b8aa83dd-2b7f-54e7-b140-cba722c17345",
+          "energy": 1,
+          "themes": [
+            "boundary lessons",
+            "future commitments",
+            "recovery"
+          ]
+        },
+        {
+          "evidence_id": "77e17796-a607-5df8-96d2-ef3c3f2c7d48",
+          "energy": 2,
+          "themes": [
+            "cozy wind down",
+            "ooo responder",
+            "genuine peace"
+          ]
+        },
+        {
+          "evidence_id": "aa2fbf0d-67b9-547b-b5f7-f06a6665dae8",
+          "energy": 1,
+          "themes": [
+            "closing year",
+            "proud",
+            "clear eyed"
+          ]
+        }
+      ]
+    }
+  },
+  "42f0fd5ddcf2e607898bdda02856573205420aafaf72d9d2099b51900449fbdf": {
+    "schema": "SynthesisResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:18Z",
+    "value": {
+      "insights": [
+        {
+          "id": "ins-jan-pattern",
+          "type": "pattern",
+          "title": "Strong and Optimistic Start to the Year",
+          "claim": "The year began with clear desk routines, steady pacing, and positive momentum across engineering tasks and team mentoring.",
+          "months": [
+            "2026-01"
+          ],
+          "cited_evidence_ids": [
+            "47456768-b51b-5cd4-9179-f31fc07331b4",
+            "74e2cd02-3791-5145-aba4-cab75b164764",
+            "e3d6c4e7-8a96-5d53-a168-aedf369278ff",
+            "4950adc8-ef01-5fc4-ac29-f4aa36471730",
+            "d8dd9089-7fdd-593b-bfcc-48f22c7adf80",
+            "11af9671-538a-5e78-80af-c9ab44668f0b"
+          ],
+          "cited_metric_keys": [
+            "2026-01.meeting_hours",
+            "2026-01.journal_avg_energy",
+            "2026-01.longest_focus_block_hours"
+          ]
+        },
+        {
+          "id": "ins-mar-conflict",
+          "type": "conflict",
+          "title": "Perceived Calm Contrasts With Heavy Meeting Strain",
+          "claim": "Subjective journal entries characterized March as a calm and spacious month with low meeting overhead, directly contradicting calendar records showing intense cutover planning, numerous war rooms, and extended meeting hours.",
+          "months": [
+            "2026-03"
+          ],
+          "cited_evidence_ids": [
+            "a7dde4e4-6862-50ca-8863-8ba9d5637704",
+            "ce36db57-a339-579a-8901-372a3015a863",
+            "1fae3a5f-4dd1-519f-93dc-d2fd4d13c188",
+            "724becba-4283-5264-9638-848675ffc570",
+            "6568b103-8896-5969-af71-a31e07b00ec3"
+          ],
+          "cited_metric_keys": [
+            "2026-03.meeting_count",
+            "2026-03.meeting_hours",
+            "2026-03.journal_avg_energy",
+            "2026-03.longest_focus_block_hours"
+          ]
+        },
+        {
+          "id": "ins-jun-blindspot",
+          "type": "blind_spot",
+          "title": "Unrecorded Period During June",
+          "claim": "No journal entries were recorded for 33 consecutive days spanning from late May through the entirety of June, leaving an unrecorded gap in personal reflections.",
+          "months": [
+            "2026-06"
+          ],
+          "cited_evidence_ids": [
+            "d97986b0-649b-5505-903c-799737daa3db",
+            "67bfe94a-bf3d-5d56-b31b-f3e3b1d7357a",
+            "c347ff76-a044-5775-95a9-3e22eacd0c64"
+          ],
+          "cited_metric_keys": [
+            "2026-06.journal_entry_count",
+            "2026-06.journal_avg_energy",
+            "2026-06.meeting_hours"
+          ]
+        },
+        {
+          "id": "ins-aug-turning-point",
+          "type": "turning_point",
+          "title": "Severe Operational Strain During Release Push",
+          "claim": "August marked a major turning point toward heavy operational burnout, characterized by extensive evening war rooms, weekend testing sessions, and sharply negative energy levels.",
+          "months": [
+            "2026-08"
+          ],
+          "cited_evidence_ids": [
+            "374a75be-eeb2-5c2d-8829-db4442a0922d",
+            "9dab062f-f361-51b9-988e-4bbe0ac77df7",
+            "aeb73e69-441d-503a-adc3-6e1bb62ca840",
+            "7529182b-dd60-5e9a-bff6-a081aec7765f",
+            "2e1e0fb0-386f-5c0a-92fe-277310a41c14",
+            "87c4f3c5-055b-5866-909f-55f92a354596"
+          ],
+          "cited_metric_keys": [
+            "2026-08.meeting_count",
+            "2026-08.meeting_hours",
+            "2026-08.late_evening_hours",
+            "2026-08.weekend_work_hours",
+            "2026-08.journal_avg_energy"
+          ]
+        },
+        {
+          "id": "ins-sep-conflict",
+          "type": "conflict",
+          "title": "Post-Launch Collapse Contradicts Project Success",
+          "claim": "While project records confirmed the successful delivery and completion of CareSync v3.0, concurrent journal entries and incident records revealed deep emotional exhaustion, post-launch crashes, and severe burnout.",
+          "months": [
+            "2026-09"
+          ],
+          "cited_evidence_ids": [
+            "68998273-6489-5324-baad-4d46488d9bfe",
+            "72128fe1-c96e-5a2c-a801-6fc785b2941f",
+            "83838e87-d148-52f4-b63a-0bf67231ed93",
+            "525629fb-f277-52a0-a78d-bf3e72f7dd1d",
+            "6585ac23-cd49-5489-adc7-f0c1072e0f06",
+            "0332be09-7490-59cb-b9dd-c7753be7c517"
+          ],
+          "cited_metric_keys": [
+            "2026-09.meeting_hours",
+            "2026-09.late_evening_hours",
+            "2026-09.weekend_work_hours",
+            "2026-09.journal_avg_energy",
+            "2026-09.project_finishes"
+          ]
+        },
+        {
+          "id": "ins-oct-pattern",
+          "type": "pattern",
+          "title": "Substantial Recovery Investment via Travel and Ergonomics",
+          "claim": "Following months of intense crunch, October saw intentional recovery investments including international travel, boutique lodging, and home office upgrades that significantly elevated mood and well-being.",
+          "months": [
+            "2026-10"
+          ],
+          "cited_evidence_ids": [
+            "137a5c5c-b8f3-5712-a1a9-c9744c446134",
+            "1dc058fb-8659-52e8-9b19-e26f4f44bad8",
+            "d65c82d5-5ac3-57cd-a956-d545e33e588a",
+            "f07bbc32-cff3-5355-915e-3354370c62a2",
+            "0076628f-a3c4-54c3-a986-a1196c9cf92e",
+            "2f73f87e-0d3c-599b-adae-28670e67ddb1",
+            "c5ff9cd0-d758-51aa-8f59-5a22ab91716d"
+          ],
+          "cited_metric_keys": [
+            "2026-10.spend_total",
+            "2026-10.spend_pct_vs_mean",
+            "2026-10.journal_avg_energy",
+            "2026-10.meeting_hours"
+          ]
+        },
+        {
+          "id": "ins-nov-pattern",
+          "type": "pattern",
+          "title": "Sustainable Pacing and Boundary Enforcement",
+          "claim": "November demonstrated consistent adherence to healthy boundaries, featuring predictable project pacing, successful delegation, and the elimination of overtime work.",
+          "months": [
+            "2026-11"
+          ],
+          "cited_evidence_ids": [
+            "1c03b578-4c85-5763-b15a-78af3edc6880",
+            "9a6b9608-fe1d-5b8f-a259-021a8c36e58d",
+            "1011fbb0-d28c-5b66-ac5c-58a275849b61",
+            "8db20406-0787-540c-8df7-cb7cda45e94c",
+            "d29fc4c2-6586-528e-b60d-ec16787e2f15"
+          ],
+          "cited_metric_keys": [
+            "2026-11.meeting_hours",
+            "2026-11.late_evening_hours",
+            "2026-11.weekend_work_hours",
+            "2026-11.journal_avg_energy"
+          ]
+        },
+        {
+          "id": "ins-dec-pattern",
+          "type": "pattern",
+          "title": "Clean Year-End Closure and Reflection",
+          "claim": "The year concluded with gentle calendar pacing, completed prototyping deliverables, and clear personal commitments focused on honoring recovery periods in the future.",
+          "months": [
+            "2026-12"
+          ],
+          "cited_evidence_ids": [
+            "037cfebb-d401-5992-acd5-77059d8b729d",
+            "54b0627f-06b2-5bbd-abdc-f526d01b3d4c",
+            "9c963d43-28ea-5ad8-b209-3866a80959a3",
+            "b8aa83dd-2b7f-54e7-b140-cba722c17345",
+            "aa2fbf0d-67b9-547b-b5f7-f06a6665dae8",
+            "9a8f3f26-0e34-57db-a133-5a277e1c19c0"
+          ],
+          "cited_metric_keys": [
+            "2026-12.meeting_hours",
+            "2026-12.late_evening_hours",
+            "2026-12.weekend_work_hours",
+            "2026-12.journal_avg_energy"
+          ]
+        }
+      ]
+    }
+  },
+  "db515a33181423b220a02042d6d8d9a6cc92b45bbc4fefca4278901643f95fba": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:19Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "47456768-b51b-5cd4-9179-f31fc07331b4",
+          "verdict": "supports",
+          "reason": "This chunk directly substantiates the desk routines and team mentoring aspects of the claim."
+        },
+        {
+          "evidence_id": "74e2cd02-3791-5145-aba4-cab75b164764",
+          "verdict": "supports",
+          "reason": "This chunk directly backs the steady pacing and positive momentum across engineering tasks at the start of the year."
+        },
+        {
+          "evidence_id": "e3d6c4e7-8a96-5d53-a168-aedf369278ff",
+          "verdict": "supports",
+          "reason": "This chunk directly supports the engineering tasks and positive momentum mentioned in the claim."
+        },
+        {
+          "evidence_id": "4950adc8-ef01-5fc4-ac29-f4aa36471730",
+          "verdict": "supports",
+          "reason": "This chunk directly backs the positive team momentum and engineering task execution."
+        },
+        {
+          "evidence_id": "d8dd9089-7fdd-593b-bfcc-48f22c7adf80",
+          "verdict": "supports",
+          "reason": "This chunk directly exemplifies the team mentoring mentioned in the claim."
+        },
+        {
+          "evidence_id": "11af9671-538a-5e78-80af-c9ab44668f0b",
+          "verdict": "partial",
+          "reason": "This calendar event is only tangentially related to general engineering operations without speaking directly to the broader narrative of the claim."
+        }
+      ]
+    }
+  },
+  "dbe989190191f14dc896ae57248bafe76f33a0ada6932691bc3b70da2f65e71e": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:28Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "a7dde4e4-6862-50ca-8863-8ba9d5637704",
+          "verdict": "supports",
+          "reason": "This journal entry explicitly characterizes March as feeling calm with a wide-open week."
+        },
+        {
+          "evidence_id": "ce36db57-a339-579a-8901-372a3015a863",
+          "verdict": "supports",
+          "reason": "This journal entry supports the claim that March is a calm month with barely any meetings."
+        },
+        {
+          "evidence_id": "1fae3a5f-4dd1-519f-93dc-d2fd4d13c188",
+          "verdict": "supports",
+          "reason": "This journal entry directly backs the description of March as a calm, spacious month with barely any meetings."
+        },
+        {
+          "evidence_id": "724becba-4283-5264-9638-848675ffc570",
+          "verdict": "supports",
+          "reason": "This calendar record documents a migration war room and cutover tracking, supporting the conflicting intense calendar records part of the claim."
+        },
+        {
+          "evidence_id": "6568b103-8896-5969-af71-a31e07b00ec3",
+          "verdict": "supports",
+          "reason": "This calendar record shows ongoing migration war rooms and cutover tracking, supporting the conflicting calendar records part of the claim."
+        }
+      ]
+    }
+  },
+  "6493fe9b5620b262cec6c154a41a9b5c4e1494d678ef0d340c8e4a7ad9a4dfc5": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:32Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "d97986b0-649b-5505-903c-799737daa3db",
+          "verdict": "supports",
+          "reason": "This retro explicitly states that journaling stopped at the end of May and zero personal reflections were recorded for June."
+        },
+        {
+          "evidence_id": "67bfe94a-bf3d-5d56-b31b-f3e3b1d7357a",
+          "verdict": "no",
+          "reason": "This calendar event is unrelated to journal entries or personal reflections."
+        },
+        {
+          "evidence_id": "c347ff76-a044-5775-95a9-3e22eacd0c64",
+          "verdict": "no",
+          "reason": "This project completion log is unrelated to the absence of journal entries."
+        }
+      ]
+    }
+  },
+  "1e5da23c7e679bccb95bc008353af57754e17cceb7c801b59e871dae215c52bd": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:36Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "374a75be-eeb2-5c2d-8829-db4442a0922d",
+          "verdict": "supports",
+          "reason": "This journal entry directly documents the start of the war room and heavy operational pace in August."
+        },
+        {
+          "evidence_id": "9dab062f-f361-51b9-988e-4bbe0ac77df7",
+          "verdict": "supports",
+          "reason": "This chunk exemplifies the evening war rooms and late-night workload mentioned in the claim."
+        },
+        {
+          "evidence_id": "aeb73e69-441d-503a-adc3-6e1bb62ca840",
+          "verdict": "supports",
+          "reason": "This entry directly backs the weekend testing sessions and negative energy levels described in the claim."
+        },
+        {
+          "evidence_id": "7529182b-dd60-5e9a-bff6-a081aec7765f",
+          "verdict": "supports",
+          "reason": "This entry substantiates the intense operational burnout and back-to-back fatigue experienced in August."
+        },
+        {
+          "evidence_id": "2e1e0fb0-386f-5c0a-92fe-277310a41c14",
+          "verdict": "supports",
+          "reason": "This calendar event directly exemplifies the evening war rooms stated in the claim."
+        },
+        {
+          "evidence_id": "87c4f3c5-055b-5866-909f-55f92a354596",
+          "verdict": "supports",
+          "reason": "This calendar event directly backs the weekend testing sessions mentioned in the claim."
+        }
+      ]
+    }
+  },
+  "be43fb85bf9bc38e69d94d0b8c3d0678a4847eb436ab51089421ee6be4c196b7": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:41Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "68998273-6489-5324-baad-4d46488d9bfe",
+          "verdict": "supports",
+          "reason": "This journal entry confirms the successful shipping of CareSync v3.0 alongside feelings of being hollowed out."
+        },
+        {
+          "evidence_id": "72128fe1-c96e-5a2c-a801-6fc785b2941f",
+          "verdict": "supports",
+          "reason": "This journal entry directly documents post-launch mood crashes and severe burnout."
+        },
+        {
+          "evidence_id": "83838e87-d148-52f4-b63a-0bf67231ed93",
+          "verdict": "supports",
+          "reason": "This entry details the hypercare slog and evening escalation calls confirming ongoing exhaustion."
+        },
+        {
+          "evidence_id": "525629fb-f277-52a0-a78d-bf3e72f7dd1d",
+          "verdict": "supports",
+          "reason": "This project record confirms the successful completion and delivery of CareSync v3.0."
+        },
+        {
+          "evidence_id": "6585ac23-cd49-5489-adc7-f0c1072e0f06",
+          "verdict": "partial",
+          "reason": "This calendar event shows weekend deployment work but is tangential to the emotional burnout aspect."
+        },
+        {
+          "evidence_id": "0332be09-7490-59cb-b9dd-c7753be7c517",
+          "verdict": "partial",
+          "reason": "This calendar entry shows weekend on-call work but does not directly establish the emotional exhaustion mentioned in the claim."
+        }
+      ]
+    }
+  },
+  "7d7fa831535931e2739a22c995b5592079c1cd207cea75b2af2fe9cf41ddb05f": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:45Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "137a5c5c-b8f3-5712-a1a9-c9744c446134",
+          "verdict": "supports",
+          "reason": "This journal entry directly backs the international travel and mood improvement aspects of the claim."
+        },
+        {
+          "evidence_id": "1dc058fb-8659-52e8-9b19-e26f4f44bad8",
+          "verdict": "supports",
+          "reason": "This confirms the boutique lodging and recovery investments mentioned in the claim."
+        },
+        {
+          "evidence_id": "d65c82d5-5ac3-57cd-a956-d545e33e588a",
+          "verdict": "supports",
+          "reason": "This entry explicitly details the home office upgrades following crunch."
+        },
+        {
+          "evidence_id": "f07bbc32-cff3-5355-915e-3354370c62a2",
+          "verdict": "supports",
+          "reason": "This expense record substantiates the international travel part of the claim."
+        },
+        {
+          "evidence_id": "0076628f-a3c4-54c3-a986-a1196c9cf92e",
+          "verdict": "supports",
+          "reason": "This expense record supports the boutique lodging mentioned in the claim."
+        },
+        {
+          "evidence_id": "2f73f87e-0d3c-599b-adae-28670e67ddb1",
+          "verdict": "supports",
+          "reason": "This expense record backs the home office upgrade part of the claim."
+        },
+        {
+          "evidence_id": "c5ff9cd0-d758-51aa-8f59-5a22ab91716d",
+          "verdict": "supports",
+          "reason": "This expense record further supports the home office upgrade mentioned in the claim."
+        }
+      ]
+    }
+  },
+  "c4fc96f61996543747dfe1b89a5aab8c04191eb57734f4201da199ccbbcfb7a7": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:53Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "1c03b578-4c85-5763-b15a-78af3edc6880",
+          "verdict": "supports",
+          "reason": "This chunk directly supports the predictable project pacing mentioned in the claim."
+        },
+        {
+          "evidence_id": "9a6b9608-fe1d-5b8f-a259-021a8c36e58d",
+          "verdict": "supports",
+          "reason": "This chunk directly supports successful delegation as stated in the claim."
+        },
+        {
+          "evidence_id": "1011fbb0-d28c-5b66-ac5c-58a275849b61",
+          "verdict": "supports",
+          "reason": "This chunk directly supports healthy boundaries and declining after-hours work."
+        },
+        {
+          "evidence_id": "8db20406-0787-540c-8df7-cb7cda45e94c",
+          "verdict": "supports",
+          "reason": "This chunk directly supports the elimination of overtime work stated in the claim."
+        },
+        {
+          "evidence_id": "d29fc4c2-6586-528e-b60d-ec16787e2f15",
+          "verdict": "partial",
+          "reason": "This chunk is a routine calendar event that does not concretely substantiate the specific boundaries claim."
+        }
+      ]
+    }
+  },
+  "a6fe08917923269af8619a1172d1a197bf2b440d2c8ec199f9a086d892025d64": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T08:01:57Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "037cfebb-d401-5992-acd5-77059d8b729d",
+          "verdict": "supports",
+          "reason": "This chunk directly supports the claim of gentle calendar pacing in December."
+        },
+        {
+          "evidence_id": "54b0627f-06b2-5bbd-abdc-f526d01b3d4c",
+          "verdict": "supports",
+          "reason": "This chunk confirms the completed prototyping deliverables mentioned in the claim."
+        },
+        {
+          "evidence_id": "9c963d43-28ea-5ad8-b209-3866a80959a3",
+          "verdict": "partial",
+          "reason": "This chunk discusses year-end retro thoughts but does not explicitly substantiate recovery commitments or gentle pacing."
+        },
+        {
+          "evidence_id": "b8aa83dd-2b7f-54e7-b140-cba722c17345",
+          "verdict": "supports",
+          "reason": "This chunk directly backs the personal commitments focused on honoring recovery periods."
+        },
+        {
+          "evidence_id": "aa2fbf0d-67b9-547b-b5f7-f06a6665dae8",
+          "verdict": "supports",
+          "reason": "This chunk supports the overall positive closing of the year and feeling rested and clearer-eyed."
+        },
+        {
+          "evidence_id": "9a8f3f26-0e34-57db-a133-5a277e1c19c0",
+          "verdict": "partial",
+          "reason": "This chunk is a routine standup meeting and is only tangentially related to the year-end calendar pacing."
+        }
+      ]
+    }
+  },
+  "12a27a58f3ff6111148dda931f1a8e76c63455ecdb19ad72f5e44b42ae4e5cec": {
     "schema": "_AskLLMDraft",
     "model": "gemini-3.5-flash-lite",
-    "ts": "2026-12-19T07:56:43Z",
+    "ts": "2026-12-19T08:02:31Z",
     "value": {
-      "answer": "Throughout the year, March, August, and September stood out as periods that drained you due to high calendar loads and depleted subjective energy. In March, despite journal entries perceiving the month as calm, metrics showed heavy calendar load with 2026-03.meeting_hours and low journal energy (2026-03.journal_avg_energy). August marked intense strain with heavy workload metrics including 2026-08.meeting_hours, 2026-08.late_evening_hours, and 2026-08.weekend_work_hours, coupled with very low subjective energy (2026-08.journal_avg_energy). September continued this drain with elevated metrics like 2026-09.meeting_hours, 2026-09.late_evening_hours, and 2026-09.weekend_work_hours alongside severely negative subjective energy (2026-09.journal_avg_energy). Note that June only has objective signals available as no journal entries were recorded.",
+      "answer": "You experienced significant drain during March, August, and September due to intense calendar loads and project demands. In March, despite a low subjective journal energy score of 2026-03.journal_avg_energy, your calendar recorded 2026-03.meeting_hours of meeting time and 2026-03.late_evening_hours of late evening hours. August brought severe operational strain with 2026-08.meeting_hours of meetings, 2026-08.late_evening_hours of late evenings, and 2026-08.weekend_work_hours of weekend work, accompanied by a low 2026-08.journal_avg_energy. September continued this heavy drain with 2026-09.meeting_hours of meetings, 2026-09.late_evening_hours of late evenings, 2026-09.weekend_work_hours of weekend work, and an even lower 2026-09.journal_avg_energy.",
       "cited_evidence_ids": [
-        "4f41381f-fcd1-49b3-bb68-9f47e4b58a70",
-        "4ac1bec0-f2e6-4b30-935d-fbcee48d7257",
-        "b3ff88a2-56b7-45e3-9e18-1cf7029c584a",
-        "a418d217-3f8e-4f35-bc94-7805846483ad",
-        "ad5f83a6-022f-4e5a-8af8-2dddf029533e",
-        "29655c04-dd4e-4e0b-952b-4acf1df49f5f",
-        "7e023daf-3c19-40d3-b7b8-a178f57aee86",
-        "f81120ce-347a-480a-973f-730f55cf503f",
-        "60e3905a-e132-46a1-a4c7-f36f485e09ab",
-        "191ea5ca-8da4-46fe-acc8-a0476e9ac187",
-        "a1e7bbf4-4192-430b-9da5-6b9a2f4a093c",
-        "eb38f660-9626-4785-b415-62af9cc1c610",
-        "bee206b1-45bd-4fc8-a05d-e722c6652824"
+        "e5b486a8-09cf-5bb6-91fe-9353b1d3eb0a",
+        "e516175a-5130-5c87-b723-abd157e2e1ba",
+        "04721b99-1fc0-552c-a03a-8744044e1405",
+        "4b5ad1df-c86c-50d5-887b-1610bd88aed6",
+        "ce36db57-a339-579a-8901-372a3015a863",
+        "ebb2361e-080d-5953-b4a0-213a8f82a3b7",
+        "297b0173-0fc5-59ef-a017-65579e3bc41b",
+        "6585ac23-cd49-5489-adc7-f0c1072e0f06",
+        "739a6784-43d5-56a7-a0b1-b390516ad4e9",
+        "87c4f3c5-055b-5866-909f-55f92a354596",
+        "4811bb30-84c9-5ce7-911d-d841a6bade9f",
+        "d4745e1c-a8cd-537a-9884-a30af67a14ed"
       ],
       "cited_metric_keys": [
-        "2026-03.meeting_hours",
         "2026-03.journal_avg_energy",
+        "2026-03.meeting_hours",
+        "2026-03.late_evening_hours",
         "2026-08.meeting_hours",
         "2026-08.late_evening_hours",
         "2026-08.weekend_work_hours",
@@ -33,105 +1518,103 @@
         "2026-09.journal_avg_energy"
       ],
       "caveats": [
-        "June 2026 has an unrecorded personal gap with no journal entries for 33 consecutive days."
+        "No journal entries recorded for 33 consecutive days (2026-05-30 to 2026-07-01)."
       ],
       "related_insight_ids": [
         "ins-mar-conflict",
         "ins-aug-turning-point",
         "ins-sep-conflict",
-        "ins-jun-blind-spot"
+        "ins-jun-blindspot"
       ]
     }
   },
-  "89412d3e62acabb5456393395cd0822dc33baecd7beeccdc9eba44598d6365d3": {
+  "64f27f663b964380c39dc96fa9f103a9f7cbe230c80339f2c37570d7442589ac": {
     "schema": "BatchSupportCheckResponse",
     "model": "gemini-3.5-flash-lite",
-    "ts": "2026-12-19T07:56:47Z",
+    "ts": "2026-12-19T08:02:36Z",
     "value": {
       "checks": [
         {
-          "evidence_id": "4f41381f-fcd1-49b3-bb68-9f47e4b58a70",
+          "evidence_id": "e5b486a8-09cf-5bb6-91fe-9353b1d3eb0a",
           "verdict": "supports",
-          "reason": "The chunk supports the mention of low journal energy and a perception of a calm month in March."
+          "reason": "The chunk discusses feeling exhausted and drained during March despite it being a calm month, supporting the answer's mention of drain in March."
         },
         {
-          "evidence_id": "4ac1bec0-f2e6-4b30-935d-fbcee48d7257",
+          "evidence_id": "e516175a-5130-5c87-b723-abd157e2e1ba",
           "verdict": "supports",
-          "reason": "The chunk supports the intense strain and late-night work described for August."
+          "reason": "The chunk supports the severe operational strain and tiredness experienced during August."
         },
         {
-          "evidence_id": "b3ff88a2-56b7-45e3-9e18-1cf7029c584a",
+          "evidence_id": "04721b99-1fc0-552c-a03a-8744044e1405",
           "verdict": "supports",
-          "reason": "The chunk supports the severely negative and depleted subjective energy described for September."
+          "reason": "The chunk directly supports the low energy and heavy drain reported for September."
         },
         {
-          "evidence_id": "a418d217-3f8e-4f35-bc94-7805846483ad",
+          "evidence_id": "4b5ad1df-c86c-50d5-887b-1610bd88aed6",
           "verdict": "supports",
-          "reason": "The chunk supports the low subjective energy and sense of a calm work environment in March."
+          "reason": "The chunk exemplifies the low subjective journal energy and tiredness felt in March."
         },
         {
-          "evidence_id": "ad5f83a6-022f-4e5a-8af8-2dddf029533e",
+          "evidence_id": "ce36db57-a339-579a-8901-372a3015a863",
           "verdict": "supports",
-          "reason": "The chunk supports the journal entries perceiving March as calm with low clutter."
+          "reason": "The chunk reinforces the state of March regarding its workload and mood/energy context."
         },
         {
-          "evidence_id": "29655c04-dd4e-4e0b-952b-4acf1df49f5f",
+          "evidence_id": "ebb2361e-080d-5953-b4a0-213a8f82a3b7",
           "verdict": "supports",
-          "reason": "The chunk supports the weekend work hours metric referenced for August."
+          "reason": "The calendar entry supports the weekend work hours mentioned for August."
         },
         {
-          "evidence_id": "7e023daf-3c19-40d3-b7b8-a178f57aee86",
+          "evidence_id": "297b0173-0fc5-59ef-a017-65579e3bc41b",
           "verdict": "supports",
-          "reason": "The chunk supports the heavy weekend workload metrics noted in August."
+          "reason": "The calendar entry supports the weekend work hours reported for August."
         },
         {
-          "evidence_id": "f81120ce-347a-480a-973f-730f55cf503f",
+          "evidence_id": "6585ac23-cd49-5489-adc7-f0c1072e0f06",
           "verdict": "supports",
-          "reason": "The chunk supports the weekend work hours metric referenced for September."
+          "reason": "The calendar entry supports the weekend work hours stated for September."
         },
         {
-          "evidence_id": "60e3905a-e132-46a1-a4c7-f36f485e09ab",
+          "evidence_id": "739a6784-43d5-56a7-a0b1-b390516ad4e9",
           "verdict": "supports",
-          "reason": "The chunk supports the elevated weekend work hours metric for September."
+          "reason": "The calendar entry supports the weekend work hours noted for September."
         },
         {
-          "evidence_id": "191ea5ca-8da4-46fe-acc8-a0476e9ac187",
+          "evidence_id": "87c4f3c5-055b-5866-909f-55f92a354596",
           "verdict": "supports",
-          "reason": "The chunk supports the weekend work hours metric for August."
+          "reason": "The calendar entry supports the weekend work hours described for August."
         },
         {
-          "evidence_id": "a1e7bbf4-4192-430b-9da5-6b9a2f4a093c",
+          "evidence_id": "4811bb30-84c9-5ce7-911d-d841a6bade9f",
           "verdict": "supports",
-          "reason": "The chunk supports the weekend work hours metric for September."
+          "reason": "The calendar entry supports the weekend work hours detailed for September."
         },
         {
-          "evidence_id": "eb38f660-9626-4785-b415-62af9cc1c610",
+          "evidence_id": "d4745e1c-a8cd-537a-9884-a30af67a14ed",
           "verdict": "supports",
-          "reason": "The chunk supports the low journal energy and light schedule perception in March."
-        },
-        {
-          "evidence_id": "bee206b1-45bd-4fc8-a05d-e722c6652824",
-          "verdict": "supports",
-          "reason": "The chunk supports the journal perception of March beginning as a calm month."
+          "reason": "The chunk exemplifies the low energy and irritability experienced during March."
         }
       ]
     }
   },
-  "8298d60934d2bad1f5b5fb8068bcecf00ba72959cd598ba6c2b1886b14a08a57": {
+  "9c19625a70138dc8588f3784e39c3b3ba588b027528f523c404ae09698346c43": {
     "schema": "_RecomputedInsightLLM",
     "model": "gemini-3.5-flash-lite",
-    "ts": "2026-12-19T07:56:50Z",
+    "ts": "2026-12-19T08:02:39Z",
     "value": {
       "type": "turning_point",
-      "title": "August Planned Release Push and Workload",
-      "claim": "August marked a decisive turning point centered around a planned release push, driving high meeting hours, weekend work, and late-night war rooms.",
+      "title": "Planned Release Push Execution",
+      "claim": "August marked a major turning point characterized by a structured and intensive planned release push, involving extensive evening war rooms, weekend testing sessions, and high-volume meeting hours.",
       "cited_evidence_ids": [
-        "21654d2a-62df-4574-a42f-3a8b4c7549f9",
-        "30491639-6a4d-48dd-bca9-1b1956e198e1",
-        "f04c2c3b-e12b-4941-bfb3-00a20015616d",
-        "73ec560b-49ed-4047-ae2f-e43e63adafc7"
+        "374a75be-eeb2-5c2d-8829-db4442a0922d",
+        "9dab062f-f361-51b9-988e-4bbe0ac77df7",
+        "aeb73e69-441d-503a-adc3-6e1bb62ca840",
+        "7529182b-dd60-5e9a-bff6-a081aec7765f",
+        "2e1e0fb0-386f-5c0a-92fe-277310a41c14",
+        "87c4f3c5-055b-5866-909f-55f92a354596"
       ],
       "cited_metric_keys": [
+        "2026-08.meeting_count",
         "2026-08.meeting_hours",
         "2026-08.late_evening_hours",
         "2026-08.weekend_work_hours",
@@ -139,52 +1622,52 @@
       ]
     }
   },
-  "ce2fd58dfb7e6788c6ae77435099f4ec9953474843b0b3b94fb049a8c3f2f616": {
+  "c5f61ebb8de415b5f23f1047acc41fbef9805d261748371bae92c3a6275a2679": {
     "schema": "_PlanLLMOutput",
     "model": "gemini-3.5-flash-lite",
-    "ts": "2026-12-19T07:57:00Z",
+    "ts": "2026-12-19T08:02:49Z",
     "value": {
-      "summary": "Next year focuses on sustaining steady delivery without repeating the high-stress surges of March and August. By anchoring habits in realistic capacity and maintaining strict meeting guardrails, execution remains smooth and aligned with personal well-being.",
+      "summary": "Next year focuses on sustainable pacing, learning from past burnout cycles, and embedding intentional recovery directly into our quarterly capacity. By aligning project counts and meeting hours with our realistic historical limits, we will protect our energy while maintaining steady, high-quality deliverables.",
       "items": [
         {
           "quarter": "Q1",
           "kind": "goal",
-          "text": "Deliver foundational scope cleanly, maintaining the smooth pacing and clarity seen in early periods.",
+          "text": "Initiate early-year engineering tasks with clear momentum and structured mentoring capacity.",
           "justification_insight_ids": [
             "ins-jan-pattern"
           ],
           "risk_flag": null,
-          "estimated_meeting_hours_per_week": 14.0,
+          "estimated_meeting_hours_per_week": 13.0,
           "estimated_projects": 2
         },
         {
           "quarter": "Q1",
           "kind": "habit",
-          "text": "Maintain a regular journaling cadence on work-life balance to catch early signs of workload creep.",
+          "text": "Maintain consistent desk routines and deliberate pacing during initial project kickoffs.",
           "justification_insight_ids": [
             "ins-jan-pattern"
           ],
           "risk_flag": null,
-          "estimated_meeting_hours_per_week": 14.0,
+          "estimated_meeting_hours_per_week": 13.0,
           "estimated_projects": 0
         },
         {
           "quarter": "Q1",
           "kind": "guardrail",
-          "text": "Verify calendar reality against perceived calm to prevent hidden meeting creep from expanding.",
+          "text": "Audit calendar commitments strictly to prevent sudden meeting spikes similar to previous cutovers.",
           "justification_insight_ids": [
             "ins-mar-conflict"
           ],
-          "risk_flag": "Meeting volume spike",
-          "estimated_meeting_hours_per_week": 15.0,
+          "risk_flag": "Potential subjective misperception of meeting load",
+          "estimated_meeting_hours_per_week": 14.0,
           "estimated_projects": 0
         },
         {
           "quarter": "Q2",
           "kind": "goal",
-          "text": "Complete scheduled quarterly initiatives while keeping execution transparent and documented.",
+          "text": "Deliver mid-year prototyping milestones while avoiding unrecorded blind spots in documentation.",
           "justification_insight_ids": [
-            "ins-jun-blind-spot"
+            "ins-jun-blindspot"
           ],
           "risk_flag": null,
           "estimated_meeting_hours_per_week": 14.5,
@@ -193,9 +1676,9 @@
         {
           "quarter": "Q2",
           "kind": "habit",
-          "text": "Log personal and professional updates weekly to eliminate unmonitored blind spots during busy sprints.",
+          "text": "Log regular personal reflections and maintain continuous journaling to avoid unrecorded periods.",
           "justification_insight_ids": [
-            "ins-jun-blind-spot"
+            "ins-jun-blindspot"
           ],
           "risk_flag": null,
           "estimated_meeting_hours_per_week": 14.5,
@@ -204,187 +1687,152 @@
         {
           "quarter": "Q2",
           "kind": "guardrail",
-          "text": "Cap weekly meeting hours to protect focus time during mid-year milestone pushes.",
+          "text": "Enforce strict limits on unmonitored consecutive weeks without progress reviews or check-ins.",
           "justification_insight_ids": [
-            "ins-mar-conflict"
+            "ins-jun-blindspot"
           ],
           "risk_flag": null,
-          "estimated_meeting_hours_per_week": 16.0,
+          "estimated_meeting_hours_per_week": 14.5,
           "estimated_projects": 0
         },
         {
           "quarter": "Q3",
           "kind": "goal",
-          "text": "Execute major release targets strictly within standard hours, avoiding late-night war rooms.",
+          "text": "Execute major release pushes under controlled capacity constraints to prevent operational strain.",
           "justification_insight_ids": [
-            "ins-aug-turning-point"
+            "ins-aug-turning-point",
+            "ins-sep-conflict"
           ],
-          "risk_flag": "Potential burnout risk",
-          "estimated_meeting_hours_per_week": 18.0,
+          "risk_flag": "High burnout risk during release cycles",
+          "estimated_meeting_hours_per_week": 20.0,
           "estimated_projects": 2
         },
         {
           "quarter": "Q3",
           "kind": "habit",
-          "text": "Monitor emotional energy levels actively during post-launch phases to address fatigue early.",
+          "text": "Monitor energy levels daily during heavy delivery phases to catch exhaustion before post-launch crashes occur.",
           "justification_insight_ids": [
             "ins-sep-conflict"
           ],
           "risk_flag": null,
-          "estimated_meeting_hours_per_week": 18.0,
+          "estimated_meeting_hours_per_week": 20.0,
           "estimated_projects": 0
         },
         {
           "quarter": "Q3",
           "kind": "guardrail",
-          "text": "Prohibit weekend work and late-night extensions during release windows.",
+          "text": "Prohibit evening war rooms and weekend testing sessions unless explicitly mitigated by following recovery time.",
           "justification_insight_ids": [
             "ins-aug-turning-point"
           ],
-          "risk_flag": "Schedule pressure",
-          "estimated_meeting_hours_per_week": 18.0,
+          "risk_flag": "Overtime creep",
+          "estimated_meeting_hours_per_week": 20.0,
           "estimated_projects": 0
         },
         {
           "quarter": "Q4",
           "kind": "goal",
-          "text": "Wrap up final prototypes and close out the annual cycle with stable deliverables.",
+          "text": "Close out the year with gentle calendar pacing and structured prototyping deliverables.",
           "justification_insight_ids": [
             "ins-dec-pattern"
           ],
           "risk_flag": null,
-          "estimated_meeting_hours_per_week": 13.0,
+          "estimated_meeting_hours_per_week": 12.5,
           "estimated_projects": 2
         },
         {
           "quarter": "Q4",
           "kind": "habit",
-          "text": "Schedule restorative time off and maintain home office ergonomics to support ongoing mood and energy.",
+          "text": "Schedule intentional recovery investments such as travel and environment upgrades following intense quarters.",
           "justification_insight_ids": [
-            "ins-oct-turning-point"
+            "ins-oct-pattern",
+            "ins-dec-pattern"
           ],
           "risk_flag": null,
-          "estimated_meeting_hours_per_week": 13.0,
+          "estimated_meeting_hours_per_week": 12.5,
           "estimated_projects": 0
         },
         {
           "quarter": "Q4",
           "kind": "guardrail",
-          "text": "Enforce personal boundaries consistently to ensure smooth year-end execution without exhaustion.",
+          "text": "Enforce boundary management and delegation protocols to protect year-end personal time and well-being.",
           "justification_insight_ids": [
             "ins-nov-pattern"
           ],
           "risk_flag": null,
-          "estimated_meeting_hours_per_week": 13.0,
+          "estimated_meeting_hours_per_week": 12.5,
           "estimated_projects": 0
         }
       ]
     }
   },
-  "b7c7fbc3cfcadccaf1ae860d07a5896135021c834ff22276cca0b66687c3ed97": {
+  "bbf5dcc43358223668b1be5a61751df1a71e8da38514b21853a83f1f50ad7ec4": {
     "schema": "StoryDraftLLM",
     "model": "gemini-3.5-flash-lite",
-    "ts": "2026-12-19T07:57:05Z",
+    "ts": "2026-12-19T08:02:52Z",
     "value": {
       "title": "My Year in Review (Public Edition)",
       "chapters": [
         {
           "season": "Winter",
-          "title": "A Strong Kickoff in January and February",
-          "narrative": "We began the year with intense focus, daily standups, and rigorous architecture reviews. The winter months set the tone for infrastructure reliability, deep collaboration, and laying solid technical foundations.",
+          "title": "Foundations and Early Mornings",
+          "narrative": "The year began with a strong focus on core platform reliability, routine daily standups, and structured architecture planning. We established clear pathways for project execution while maintaining steady team syncs and collaborative mentoring sessions.",
           "highlights": [
-            "Conducted daily engineering syncs and rollout updates.",
-            "Kicked off Atlas Auth v2 and On-Call Runbook Refresh projects.",
-            "Balanced quarterly roadmap planning with team mentorship."
+            "Initiated Atlas Auth v2 and API Rate Limiter projects",
+            "Conducted regular engineering standups and architectural reviews",
+            "Engaged in consistent stakeholder alignment and mentorship sessions"
           ],
           "cited_evidence_ids": [
-            "506a0121-7e40-4c3d-905b-77b4ba1daa77",
-            "1ecd35d7-6474-46a2-843e-403484daa2ee",
-            "68785e88-6fd2-4b42-80f8-bdd55b4fe147"
+            "11af9671-538a-5e78-80af-c9ab44668f0b",
+            "57a1ade9-fa5d-5131-9bcb-2ff13b60b7c9",
+            "94a3d1e5-2ead-5d05-8ba1-6a1bc85ee5d6",
+            "87dc8936-5598-5a57-9bf3-fb3f2afad8d8"
           ]
         },
         {
           "season": "Spring",
-          "title": "Scaling Up and Refining Workflows",
-          "narrative": "Spring brought a dramatic surge in meeting cadence and collaboration. We balanced complex stakeholder alignments with architecture reviews, code pairings, and continuous delivery.",
+          "title": "Pacing and Pipeline Progress",
+          "narrative": "As the months progressed, the team found a healthier cadence with clear service-level objective dashboards and strong mentorship momentum, culminating in key operational milestones like the on-call runbook refresh and observability pipeline updates.",
           "highlights": [
-            "Navigated heavy meeting hours and high cross-functional collaboration.",
-            "Refined SLO reviews, alert triage, and security threat models.",
-            "Maintained steady project finishes through iterative sprints."
+            "Refreshed the on-call runbook and advanced the observability pipeline",
+            "Balanced team pacing with supportive mentorship moments",
+            "Experienced an unrecorded period of reflections during the early summer transition"
           ],
           "cited_evidence_ids": [
-            "172c7e9c-dd0c-46a4-9269-9bb7371fa1d4",
-            "821d6453-86ac-49ce-9112-cb7e8ed3aa32",
-            "806e903e-59b1-4f80-9c28-6351e9ce4f05"
-          ]
-        },
-        {
-          "season": "Summer",
-          "title": "Navigating Peak Demands",
-          "narrative": "Summer tested our resilience with a massive wave of meetings, late-evening hours, and weekend sprints. Despite the intense operational load, we drove critical projects across the finish line.",
-          "highlights": [
-            "Managed record-high meeting counts and evening triage sessions.",
-            "Delivered key project finishes amidst high seasonal workloads.",
-            "Leveraged long focus blocks when available to maintain momentum."
-          ],
-          "cited_evidence_ids": [
-            "7552c06a-8ecf-4f7a-b58a-d1bcbf9de2e4",
-            "87ce8527-8bd1-47a8-99c1-2ee53a893aee",
-            "fc0c8e56-601c-4804-afc7-c80717e5b592"
-          ]
-        },
-        {
-          "season": "Fall",
-          "title": "Sustaining Momentum into Year-End",
-          "narrative": "As the year wound down, fall offered a welcome return to balanced pacing. We focused on wrap-ups, stakeholder reviews, and preparing our systems for the final stretch of the calendar year.",
-          "highlights": [
-            "Rolled out new project starts and successful completions.",
-            "Stepped back into steady daily standups and regular architecture reviews.",
-            "Solidified team alignment for upcoming milestones."
-          ],
-          "cited_evidence_ids": [
-            "a7ee2e5f-02bf-474a-81d6-b3aeee3024da",
-            "b6319d16-5d67-4506-82e6-da761f67252a",
-            "27beed87-8c44-4e5d-96e7-3ecd0084e4f3"
+            "d97986b0-649b-5505-903c-799737daa3db",
+            "ac380485-b558-58ce-979c-e8ed3b55634b"
           ]
         }
       ],
       "what_i_learned": [
-        "Consistent daily standups and regular alignment keep complex engineering projects moving forward.",
-        "High meeting volume requires conscious effort to protect focus time and prevent burnout.",
-        "Cross-team dependency management is vital during peak operational periods.",
-        "Balancing technical debt reduction with new feature starts yields long-term stability."
+        "Consistent daily standups and architectural reviews build a strong foundation for technical execution.",
+        "Balancing project starts and finishes requires mindful pacing and sustainable team habits.",
+        "Documenting reflections regularly is vital to preserving personal continuity throughout the year."
       ]
     }
   },
-  "c4c27fce6653f98441c17ee3a6f9b8d1c5a1cd7f568099ce44e113b604f2bf5d": {
-    "schema": "StoryDraftLLM",
+  "ef8d3633396a95f0fb1e6616667a42077798b1f84d74e4ed4bf7ec434282b7fe": {
+    "schema": "_RecomputedInsightLLM",
     "model": "gemini-3.5-flash-lite",
-    "ts": "2026-12-19T07:58:26Z",
+    "ts": "2026-12-19T08:03:47Z",
     "value": {
-      "title": "My Year in Review (Public Edition)",
-      "chapters": [
-        {
-          "season": "Winter",
-          "title": "Laying the Groundwork",
-          "narrative": "The year began with a strong focus on team alignment, daily syncs, and diving straight into engineering roadmaps. We established clear priorities through collaborative planning sessions and architectural reviews.",
-          "highlights": [
-            "Kicked off foundational platform and auth improvements.",
-            "Maintained steady daily engineering standups and alignment.",
-            "Engaged in architecture reviews and threat modeling."
-          ],
-          "cited_evidence_ids": [
-            "506a0121-7e40-4c3d-905b-77b4ba1daa77",
-            "88e50fa6-6c02-423f-ba6b-688256a36998",
-            "4a2de53b-8349-4820-b1f1-eb90c4e0c1f7",
-            "1ecd35d7-6474-46a2-843e-403484daa2ee"
-          ]
-        }
+      "type": "turning_point",
+      "title": "Planned Release Push Execution",
+      "claim": "August marked a major turning point characterized by a disciplined, planned release push involving extensive evening war rooms, weekend testing sessions, and high-intensity operational coordination.",
+      "cited_evidence_ids": [
+        "374a75be-eeb2-5c2d-8829-db4442a0922d",
+        "9dab062f-f361-51b9-988e-4bbe0ac77df7",
+        "aeb73e69-441d-503a-adc3-6e1bb62ca840",
+        "7529182b-dd60-5e9a-bff6-a081aec7765f",
+        "2e1e0fb0-386f-5c0a-92fe-277310a41c14",
+        "87c4f3c5-055b-5866-909f-55f92a354596"
       ],
-      "what_i_learned": [
-        "Consistent daily alignment helps unblock complex engineering tasks early.",
-        "Regular architecture reviews ensure long-term system stability.",
-        "Prioritizing team mentorship fosters sustainable growth and reliability."
+      "cited_metric_keys": [
+        "2026-08.meeting_count",
+        "2026-08.meeting_hours",
+        "2026-08.late_evening_hours",
+        "2026-08.weekend_work_hours",
+        "2026-08.journal_avg_energy"
       ]
     }
   }
