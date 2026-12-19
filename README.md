@@ -2,6 +2,8 @@
 
 An honest, evidence-backed annual reflection web app. It ingests a person's year of calendars, journals, expenses, projects, and retros into immutable atomic `Evidence` records, computes all metrics and gap detection deterministically in Python, labels journal mood/themes per month with Gemini, synthesizes cross-source insights (including conflicts), and verifies every citation in a second Gemini pass before assigning evidence strength in code.
 
+> Deployment: the frontend auto-deploys to Vercel on every push to `main`; see [DEPLOYMENT.md](DEPLOYMENT.md). Agents: see [AGENTS.md](AGENTS.md).
+
 ## Stack
 
 - **Backend**: FastAPI (Python 3.11), SQLite via SQLModel, `google-genai` SDK
