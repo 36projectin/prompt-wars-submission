@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><title>PromptWars Warm-up</title>
+<style>body{font:16px system-ui;max-width:420px;margin:3rem auto}li{display:flex;justify-content:space-between;margin:.4rem 0}</style>
+<h1>PromptWars Warm-up</h1>
+<form id=f><input id=n placeholder="Player name" required> <button>Add</button></form>
+<ul id=l></ul>
+<script>
+const s={},l=document.getElementById('l');
+function r(){l.innerHTML='';Object.entries(s).sort((a,b)=>b[1]-a[1]).forEach(([k,v])=>{const i=document.createElement('li');i.innerHTML=`<span></span><span>${v} <button>+1</button></span>`;i.firstChild.textContent=k;i.querySelector('button').onclick=()=>{s[k]++;r()};l.append(i)})}
+f.onsubmit=e=>{e.preventDefault();const v=n.value.trim();if(v&&!(v in s))s[v]=0;n.value='';r()};
+</script>
