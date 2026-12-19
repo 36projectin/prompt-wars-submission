@@ -6,8 +6,8 @@ Both projects belong to Vercel team `36-projects` (Hobby), are connected to GitH
 
 | Project name | Root Directory | Framework / Runtime | Production URL |
 | --- | --- | --- | --- |
-| `prompt-wars-submission` | `frontend` | Next.js 14 (App Router) | https://prompt-wars-submission.vercel.app |
-| `prompt-wars-submission-api` | `backend` | Python 3.11 FastAPI (`api/index.py`) | https://prompt-wars-submission-api.vercel.app |
+| `prompt-wars-submission` | `frontend` | Next.js 14 (App Router) | https://prompt-wars-submission-eight.vercel.app |
+| `prompt-wars-submission-api` | `backend` | Python 3.12 FastAPI (`api/index.py`) | https://prompt-wars-submission-api.vercel.app |
 
 ## Database (Serverless Postgres via Neon)
 
@@ -22,7 +22,7 @@ Both projects belong to Vercel team `36-projects` (Hobby), are connected to GitH
 | --- | --- | --- | --- | --- |
 | `NEXT_PUBLIC_API_BASE_URL` | Frontend | Yes | `https://prompt-wars-submission-api.vercel.app` | Vercel Env (Production + Preview). **Inlined at build time — redeploy after changing.** |
 | `DATABASE_URL` (or `POSTGRES_URL`) | Backend | Yes (prod) | `postgresql://...sslmode=require` | Injected by Neon integration (Production + Preview) |
-| `CORS_ORIGINS` | Backend | Yes | `https://prompt-wars-submission.vercel.app` | Vercel Env (Production + Preview) |
+| `CORS_ORIGINS` | Backend | Yes | `https://prompt-wars-submission-eight.vercel.app` | Vercel Env (Production + Preview) |
 | `CORS_ORIGIN_REGEX` | Backend | Optional | `https://.*\.vercel\.app` | Defaulted in code; allows preview deployments |
 | `DEMO_DATA_DIR` | Backend | Optional | `demo_data` | Bundled at `backend/demo_data` via `vercel.json` `includeFiles` |
 | `GEMINI_MODEL` | Backend | Optional | `gemini-3.5-flash-lite` | Defaulted in code |
@@ -47,7 +47,7 @@ cd backend
 vercel link --yes --project prompt-wars-submission-api
 # Set Root Directory to "backend" in Vercel Project Settings -> General (or via PATCH /v9/projects/{id})
 vercel git connect https://github.com/36projectin/prompt-wars-submission.git
-vercel env add CORS_ORIGINS production          # https://prompt-wars-submission.vercel.app
+vercel env add CORS_ORIGINS production          # https://prompt-wars-submission-eight.vercel.app
 vercel env add GEMINI_API_KEY production        # optional
 # Attach Neon Postgres via Vercel Marketplace -> Storage -> Create Neon DB -> Connect to prompt-wars-submission-api
 ```
@@ -65,7 +65,15 @@ vercel --prod
 ## Troubleshooting
 
 - **Blocked deploy on Vercel Hobby**: newest commit author must be `36projectin <36project.in@gmail.com>`.
-- **CORS error in browser**: verify `CORS_ORIGINS` includes `https://prompt-wars-submission.vercel.app` (and `CORS_ORIGIN_REGEX` allows preview domains).
+- **CORS error in browser**: verify `CORS_ORIGINS` includes `https://prompt-wars-submission-eight.vercel.app` (and `CORS_ORIGIN_REGEX` allows preview domains).
 - **500 on cold start / missing tables**: verify `DATABASE_URL` or `POSTGRES_URL` is set on `prompt-wars-submission-api` and points to Neon Postgres (not SQLite).
 - **Function timeout on `/api/load-demo`**: ensure `backend/llm_cache.json` is committed and included in `backend/vercel.json` `includeFiles` so cached demo runs complete in ~1–2s without live Gemini calls.
 - **UI still hitting `localhost:8000`**: `NEXT_PUBLIC_API_BASE_URL` was set without triggering a fresh frontend build/redeploy.
+
+## Notes from first production deploy
+
+- `prompt-wars-submission.vercel.app` belongs to another Vercel account (the name is global). This project's frontend alias is `prompt-wars-submission-eight.vercel.app`; always verify the page `<title>` (should be "Year-in-Review Analyst"), not just the HTTP status.
+- Backend runtime is Python 3.12 (`backend/.python-version`); 3.11 conflicts with Vercel's generated uv project (`requires-python ==3.12.*`).
+- Neon resource `year-in-review-db` is attached to `prompt-wars-submission-api` (Production, Preview, Development).
+- `GEMINI_API_KEY` is not set by default: demo flows replay from `backend/llm_cache.json`. To enable live Gemini: `cd backend && vercel env add GEMINI_API_KEY production`, then redeploy the backend.
+- CLI deploys from `backend/` fail (Root Directory is already `backend`); deploy it from the repo root with `VERCEL_ORG_ID`/`VERCEL_PROJECT_ID` taken from `backend/.vercel/project.json`, or just push to `main`.

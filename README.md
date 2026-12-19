@@ -2,8 +2,8 @@
 
 An honest, evidence-backed annual reflection web app. It ingests a person's year of calendars, journals, expenses, projects, and retros into immutable atomic `Evidence` records, computes every metric and 21-day gap deterministically in Python, synthesizes cross-source insights (including conflicts), verifies every citation, lets users ask follow-up questions and challenge interpretations without mutating evidence, enforces privacy tiers with automated leakage checks before publishing shareable stories, and builds capacity-aware next-year plans.
 
-- **Live Frontend (Vercel)**: https://prompt-wars-submission.vercel.app
-- **Live Guided Demo**: https://prompt-wars-submission.vercel.app/demo
+- **Live Frontend (Vercel)**: https://prompt-wars-submission-eight.vercel.app
+- **Live Guided Demo**: https://prompt-wars-submission-eight.vercel.app/demo
 - **Backend API (Vercel Python function)**: https://prompt-wars-submission-api.vercel.app
 - **Deployment & env var guide**: [DEPLOYMENT.md](DEPLOYMENT.md) | **Agent guide**: [AGENTS.md](AGENTS.md)
 
@@ -44,7 +44,7 @@ flowchart LR
 
 ## Evaluator Walkthrough (4 Scenarios)
 
-Try on the **live site first**: https://prompt-wars-submission.vercel.app/demo (or locally at http://localhost:3000/demo).
+Try on the **live site first**: https://prompt-wars-submission-eight.vercel.app/demo (or locally at http://localhost:3000/demo).
 
 1. **Multi-source synthesis & hidden conflict (March)** — Click Step 1 to load the synthetic 2026 dataset (*Maya Chen*) and open `/dashboard`. Notice March's **Conflict** card: journal entries call it a "calm month" while `calendar.ics` shows heavy *Atlas Auth v2* meetings. Click **Show evidence** to inspect verified vs. dropped citations, and use **Ask your year** to ask follow-up questions with clickable citation chips.
 2. **Thin evidence & unrecorded periods (June)** — Click Step 2 to jump to June (`2026-06`). Zero journal entries were recorded for 33 consecutive days (`2026-05-30` to `2026-07-01`). It renders as a red **Unrecorded period** banner, a shaded Gap band on `/timeline`, a `75%` cell on the **Coverage Meter**, and a **Thin evidence** insight with no fabricated activity.

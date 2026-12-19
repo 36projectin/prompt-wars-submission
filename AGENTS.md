@@ -1,7 +1,7 @@
 # Agent guide
 
 - Layout:
-  - `frontend/` — Next.js 14 App Router UI (Vercel project `prompt-wars-submission`, root dir `frontend`, https://prompt-wars-submission.vercel.app).
+  - `frontend/` — Next.js 14 App Router UI (Vercel project `prompt-wars-submission`, root dir `frontend`, https://prompt-wars-submission-eight.vercel.app).
   - `backend/` — FastAPI + SQLModel API (Vercel Python function project `prompt-wars-submission-api`, root dir `backend`, https://prompt-wars-submission-api.vercel.app).
   - `demo_data/` (mirrored to `backend/demo_data/` for Vercel root-dir bundling) — synthetic 2026 dataset.
   - `backend/llm_cache.json` — committed disk cache for fast, rate-limit-proof demo runs (read-only on Vercel; new misses write to `/tmp`).

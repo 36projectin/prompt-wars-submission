@@ -51,7 +51,7 @@ def _resolve_database_url() -> str:
 
 
 def _parse_cors_origins() -> list[str]:
-    raw = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000,https://prompt-wars-submission.vercel.app")
+    raw = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000,https://prompt-wars-submission-eight.vercel.app")
     return [o.strip() for o in raw.split(",") if o.strip()]
 
 
