@@ -39,7 +39,7 @@ logger = logging.getLogger(__name__)
 _RATE_LOCK = threading.Lock()
 _CACHE_LOCK = threading.Lock()
 _LAST_CALL_TS = 0.0
-_MIN_CALL_INTERVAL_SEC = 4.2  # ~14 req/min max
+_MIN_CALL_INTERVAL_SEC = 0.5  # 429s are handled by retry/backoff in _generate_structured
 
 # Read-only bundled cache (committed to repo) + writable overlay cache (/tmp on Vercel)
 LLM_CACHE_PATH = BACKEND_DIR / "llm_cache.json"
