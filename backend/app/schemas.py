@@ -123,6 +123,9 @@ class InsightOut(BaseModel):
     overlapping_gap_ids: list[str]
     distinct_source_types: list[str]
     supporting_count: int
+    privacy_tier: str | None = None
+    effective_tier: str = "team"
+    effective_tier_reasons: list[str] = Field(default_factory=list)
 
 
 class InsightDetailOut(InsightOut):

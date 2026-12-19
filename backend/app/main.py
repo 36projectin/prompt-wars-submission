@@ -7,16 +7,26 @@ import json
 from contextlib import asynccontextmanager
 from typing import Any
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from sqlmodel import Session, select
 
 from .config import get_settings
 from .db import engine, get_session, init_db
+from .llm import GeminiNotConfiguredError, LLM_CACHE_PATH, _read_cache
 from .models import Evidence, Gap, Insight, MonthlyMetric, PipelineRun
 from .parsers import SUPPORTED_EXTENSIONS
 from .pipeline import create_pipeline_run, load_files_from_dir, run_pipeline
+from .privacy import effective_tier_details
+from .routers import (
+    ask as ask_router,
+    coverage as coverage_router,
+    overrides as overrides_router,
+    plan as plan_router,
+    privacy_routes as privacy_router,
+    story as story_router,
+)
 from .schemas import (
     EvidenceOut,
     GapOut,
@@ -57,10 +67,18 @@ app = FastAPI(title="Year-in-Review Analyst API", version="0.1.0", lifespan=life
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.cors_origins,
+    allow_origin_regex=settings.cors_origin_regex or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(ask_router.router)
+app.include_router(overrides_router.router)
+app.include_router(privacy_router.router)
+app.include_router(plan_router.router)
+app.include_router(story_router.router)
+app.include_router(coverage_router.router)
 
 
 def _ev_to_out(ev: Evidence) -> EvidenceOut:
@@ -118,8 +136,14 @@ def _insight_to_out(
     ins: Insight,
     metric_lookup: dict[str, Any],
     ev_type_by_id: dict[str, str],
+    session: Session | None = None,
 ) -> InsightOut:
     distinct_types = sorted({ev_type_by_id[eid] for eid in ins.cited_evidence_ids if eid in ev_type_by_id})
+    tier_info = (
+        effective_tier_details(session, ins)
+        if session is not None
+        else {"effective_tier": ins.privacy_tier or "team", "reasons": []}
+    )
     return InsightOut(
         id=ins.id,
         type=ins.type,
@@ -137,6 +161,9 @@ def _insight_to_out(
         overlapping_gap_ids=ins.overlapping_gap_ids,
         distinct_source_types=distinct_types,
         supporting_count=len(ins.cited_evidence_ids),
+        privacy_tier=ins.privacy_tier,
+        effective_tier=str(tier_info["effective_tier"]),
+        effective_tier_reasons=list(tier_info["reasons"]),  # type: ignore[arg-type]
     )
 
 
@@ -155,13 +182,31 @@ def _run_to_out(run: PipelineRun) -> PipelineRunOut:
     )
 
 
+@app.exception_handler(GeminiNotConfiguredError)
+async def _handle_gemini_missing(_request: Any, exc: GeminiNotConfiguredError) -> JSONResponse:
+    return JSONResponse(
+        status_code=503,
+        content={
+            "detail": str(exc),
+            "error_type": "gemini_not_configured",
+        },
+    )
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     s = get_settings()
+    try:
+        cache_count = len(_read_cache())
+    except Exception:
+        cache_count = 0
     return {
         "status": "ok",
         "gemini_configured": s.gemini_configured,
         "gemini_model": s.gemini_model,
+        "db_dialect": "postgres" if s.database_url.startswith("postgres") else "sqlite",
+        "cache_entries": cache_count,
+        "cache_bundled": LLM_CACHE_PATH.exists(),
     }
 
 
@@ -193,7 +238,6 @@ def status(
 
 @app.post("/api/upload")
 async def upload_files(
-    background_tasks: BackgroundTasks,
     files: list[UploadFile] = File(...),
     dataset_id: str = Query(default="default"),
     session: Session = Depends(get_session),
@@ -220,13 +264,24 @@ async def upload_files(
 
     s = get_settings()
     run = create_pipeline_run(session, dataset_id, s)
-    background_tasks.add_task(run_pipeline, run.id, dataset_id, loaded, s)
-    return {"run_id": run.id, "dataset_id": dataset_id, "llm_mode": run.llm_mode}
+    # Run synchronously inside the request so serverless platforms (Vercel) finish before returning
+    run_pipeline(run.id, dataset_id, loaded, s)
+    session.expire_all()
+    finished = session.get(PipelineRun, run.id) or run
+    return {
+        "run_id": finished.id,
+        "dataset_id": dataset_id,
+        "llm_mode": finished.llm_mode,
+        "status": finished.status,
+        "stage": finished.stage,
+        "progress": finished.progress,
+        "message": finished.message,
+        "error": finished.error,
+    }
 
 
 @app.post("/api/load-demo")
 def load_demo(
-    background_tasks: BackgroundTasks,
     dataset_id: str = Query(default="default"),
     session: Session = Depends(get_session),
 ) -> dict[str, Any]:
@@ -237,8 +292,20 @@ def load_demo(
         raise HTTPException(status_code=404, detail=str(exc)) from exc
 
     run = create_pipeline_run(session, dataset_id, s)
-    background_tasks.add_task(run_pipeline, run.id, dataset_id, loaded, s)
-    return {"run_id": run.id, "dataset_id": dataset_id, "llm_mode": run.llm_mode}
+    # Run synchronously inside the request so serverless platforms (Vercel) finish before returning
+    run_pipeline(run.id, dataset_id, loaded, s)
+    session.expire_all()
+    finished = session.get(PipelineRun, run.id) or run
+    return {
+        "run_id": finished.id,
+        "dataset_id": dataset_id,
+        "llm_mode": finished.llm_mode,
+        "status": finished.status,
+        "stage": finished.stage,
+        "progress": finished.progress,
+        "message": finished.message,
+        "error": finished.error,
+    }
 
 
 @app.get("/api/runs/{run_id}", response_model=PipelineRunOut)
@@ -380,7 +447,7 @@ def get_insights(
             continue
         if month and month not in (r.months or []):
             continue
-        out.append(_insight_to_out(r, metric_lookup, ev_type_by_id))
+        out.append(_insight_to_out(r, metric_lookup, ev_type_by_id, session=session))
     return out
 
 
@@ -405,7 +472,7 @@ def get_insight_detail(
         ).all()
         ev_rows = {e.id: e for e in found}
 
-    base = _insight_to_out(ins, metric_lookup, {eid: e.source_type for eid, e in ev_rows.items()})
+    base = _insight_to_out(ins, metric_lookup, {eid: e.source_type for eid, e in ev_rows.items()}, session=session)
     cited_ev = [_ev_to_out(ev_rows[eid]) for eid in ins.cited_evidence_ids if eid in ev_rows]
     dropped_ev = [_ev_to_out(ev_rows[eid]) for eid in ins.dropped_evidence_ids if eid in ev_rows]
 

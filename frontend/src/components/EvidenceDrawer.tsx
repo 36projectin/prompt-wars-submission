@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, ChevronDown, ChevronRight, Loader2, ShieldAlert, X, XCircle } from "lucide-react";
-import { getInsightDetail } from "@/lib/api";
+import { API_BASE, getInsightDetail } from "@/lib/api";
 import type { EvidenceItem, InsightDetail } from "@/lib/types";
+import { TierToggle } from "./TierToggle";
 
 interface EvidenceDrawerProps {
   insightId: string | null;
   onClose: () => void;
+  onTierChanged?: () => void;
 }
 
 const SOURCE_STYLE: Record<string, string> = {
@@ -19,11 +21,57 @@ const SOURCE_STYLE: Record<string, string> = {
   note: "bg-stone-100 text-stone-700 border-stone-300",
 };
 
-export function EvidenceDrawer({ insightId, onClose }: EvidenceDrawerProps) {
+export function EvidenceDrawer({ insightId, onClose, onTierChanged }: EvidenceDrawerProps) {
   const [detail, setDetail] = useState<InsightDetail | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showAudit, setShowAudit] = useState(false);
+  const [tierBusyId, setTierBusyId] = useState<string | null>(null);
+
+  const patchEvidenceTier = async (evidenceId: string, tier: "private" | "team" | "public") => {
+    setTierBusyId(evidenceId);
+    try {
+      const res = await fetch(`${API_BASE}/api/privacy/evidence/${encodeURIComponent(evidenceId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ privacy_tier: tier, dataset_id: "default" }),
+      });
+      if (!res.ok) {
+        throw new Error(`Failed to update privacy tier (${res.status})`);
+      }
+      if (insightId) {
+        const refreshed = await getInsightDetail(insightId);
+        setDetail(refreshed);
+      }
+      onTierChanged?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update tier.");
+    } finally {
+      setTierBusyId(null);
+    }
+  };
+
+  const patchInsightTier = async (tier: "private" | "team" | "public") => {
+    if (!insightId) return;
+    setTierBusyId(`ins:${insightId}`);
+    try {
+      const res = await fetch(`${API_BASE}/api/privacy/insight/${encodeURIComponent(insightId)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ privacy_tier: tier, dataset_id: "default" }),
+      });
+      if (!res.ok) {
+        throw new Error(`Failed to update insight tier (${res.status})`);
+      }
+      const refreshed = await getInsightDetail(insightId);
+      setDetail(refreshed);
+      onTierChanged?.();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to update insight tier.");
+    } finally {
+      setTierBusyId(null);
+    }
+  };
 
   useEffect(() => {
     if (!insightId) {
@@ -113,12 +161,26 @@ export function EvidenceDrawer({ insightId, onClose }: EvidenceDrawerProps) {
               {/* Claim summary */}
               <div className="rounded-lg border border-rule bg-white p-3.5">
                 <p className="text-sm leading-relaxed text-ink">{detail.claim}</p>
-                <div className="mt-2.5 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="rounded-full border border-rule bg-paper px-2.5 py-0.5 font-semibold text-ink">
-                    {detail.evidence_strength === "Thin" ? "Thin evidence" : detail.evidence_strength}
-                  </span>
-                  <span className="text-muted">{detail.strength_reason}</span>
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full border border-rule bg-paper px-2.5 py-0.5 font-semibold text-ink">
+                      {detail.evidence_strength === "Thin" ? "Thin evidence" : detail.evidence_strength}
+                    </span>
+                    <span className="text-muted">{detail.strength_reason}</span>
+                  </div>
+                  <TierToggle
+                    compact
+                    value={detail.effective_tier || "team"}
+                    disabled={tierBusyId === `ins:${detail.id}`}
+                    title="Set insight privacy tier (effective tier stays most restrictive)"
+                    onChange={patchInsightTier}
+                  />
                 </div>
+                {detail.effective_tier_reasons && detail.effective_tier_reasons.length > 0 && (
+                  <p className="mt-1.5 font-mono text-[10px] text-muted">
+                    Effective tier ({detail.effective_tier}): {detail.effective_tier_reasons.join(" · ")}
+                  </p>
+                )}
               </div>
 
               {/* Supporting evidence list */}
@@ -184,7 +246,12 @@ export function EvidenceDrawer({ insightId, onClose }: EvidenceDrawerProps) {
                             <span>
                               {ev.source_file} · {ev.locator}
                             </span>
-                            <span className="uppercase">{ev.privacy_tier}</span>
+                            <TierToggle
+                              compact
+                              value={ev.privacy_tier}
+                              disabled={tierBusyId === ev.id}
+                              onChange={(tier) => patchEvidenceTier(ev.id, tier)}
+                            />
                           </div>
 
                           {check?.reason && (

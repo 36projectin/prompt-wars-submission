@@ -23,7 +23,6 @@ IMMUTABLE_EVIDENCE_FIELDS = (
     "locator",
     "text",
     "structured",
-    "privacy_tier",
 )
 
 
@@ -120,6 +119,7 @@ class Insight(SQLModel, table=True):
     strength_reason: str = ""
     overlaps_gap: bool = False
     overlapping_gap_ids: list[str] = Field(default_factory=list, sa_column=Column(JSON, nullable=False))
+    privacy_tier: str | None = Field(default=None)
 
     created_at: datetime = Field(default_factory=datetime.utcnow, sa_column=Column(DateTime(timezone=False), nullable=False))
 

@@ -7,18 +7,23 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
+import os
 import re
+import tempfile
 import threading
 import time
 from collections import defaultdict
-from typing import Any
+from pathlib import Path
+from typing import Any, TypeVar
 
 from google import genai
 from google.genai import types
+from pydantic import BaseModel
 
-from .config import Settings
+from .config import BACKEND_DIR, Settings, get_settings
 from .models import Evidence, Gap, MonthlyMetric
 from .schemas import (
     BatchSupportCheckResponse,
@@ -32,8 +37,129 @@ logger = logging.getLogger(__name__)
 
 # Simple pacing lock so free-tier RPM limits (e.g. 15 req/min) aren't tripped
 _RATE_LOCK = threading.Lock()
+_CACHE_LOCK = threading.Lock()
 _LAST_CALL_TS = 0.0
 _MIN_CALL_INTERVAL_SEC = 4.2  # ~14 req/min max
+
+# Read-only bundled cache (committed to repo) + writable overlay cache (/tmp on Vercel)
+LLM_CACHE_PATH = BACKEND_DIR / "llm_cache.json"
+TMP_LLM_CACHE_PATH = Path(tempfile.gettempdir()) / "year_in_review_llm_cache.json"
+
+T = TypeVar("T", bound=BaseModel)
+
+
+def _read_json_file(path: Path) -> dict[str, Any]:
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception as exc:
+        logger.warning("Failed to read LLM cache %s: %s", path, exc)
+        return {}
+
+
+def _read_cache() -> dict[str, Any]:
+    """Read merged cache: bundled read-only file first, /tmp overlay overrides."""
+    merged = _read_json_file(LLM_CACHE_PATH)
+    tmp_data = _read_json_file(TMP_LLM_CACHE_PATH)
+    if tmp_data:
+        merged.update(tmp_data)
+    return merged
+
+
+def _write_cache_entry(cache_key: str, entry: dict[str, Any]) -> None:
+    """Persist new cache entry to bundled file locally, or /tmp on read-only serverless FS."""
+    on_serverless = bool(os.getenv("VERCEL") or os.getenv("AWS_LAMBDA_FUNCTION_NAME"))
+    target = TMP_LLM_CACHE_PATH if on_serverless else LLM_CACHE_PATH
+    try:
+        current = _read_json_file(target)
+        current[cache_key] = entry
+        tmp = target.with_suffix(".tmp")
+        tmp.write_text(json.dumps(current, indent=2, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(target)
+    except OSError:
+        # Read-only filesystem fallback (e.g. bundled dir on Vercel)
+        if target != TMP_LLM_CACHE_PATH:
+            try:
+                current = _read_json_file(TMP_LLM_CACHE_PATH)
+                current[cache_key] = entry
+                tmp = TMP_LLM_CACHE_PATH.with_suffix(".tmp")
+                tmp.write_text(json.dumps(current, indent=2, ensure_ascii=False), encoding="utf-8")
+                tmp.replace(TMP_LLM_CACHE_PATH)
+            except Exception as exc:
+                logger.warning("Failed to write /tmp LLM cache %s: %s", TMP_LLM_CACHE_PATH, exc)
+    except Exception as exc:
+        logger.warning("Failed to write LLM cache %s: %s", target, exc)
+
+
+def _lookup_cache(model: str, schema: type[T], prompt: str) -> tuple[str, T | None]:
+    key_raw = f"{model}|{schema.__name__}|{prompt}"
+    cache_key = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()
+    with _CACHE_LOCK:
+        cache = _read_cache()
+        hit = cache.get(cache_key)
+    if hit is not None:
+        try:
+            payload = hit["value"] if isinstance(hit, dict) and "value" in hit else hit
+            return cache_key, schema.model_validate(payload)
+        except Exception as exc:
+            logger.warning("Stale/invalid cache entry %s: %s", cache_key[:12], exc)
+    return cache_key, None
+
+
+def gemini_json(
+    prompt: str,
+    schema: type[T],
+    *,
+    temperature: float = 0.1,
+    model: str | None = None,
+    settings: Settings | None = None,
+    use_cache: bool = True,
+    max_retries: int = 4,
+) -> T:
+    """Call Gemini for strict structured JSON output with retries/backoff and disk caching.
+
+    Reads from committed `backend/llm_cache.json` (read-only on Vercel) and `/tmp` overlay.
+    Repeat demo runs return instantly from cache even without `GEMINI_API_KEY`.
+    """
+    cfg = settings or get_settings()
+    chosen_model = model or cfg.gemini_model
+    cache_key = ""
+
+    if use_cache:
+        cache_key, cached = _lookup_cache(chosen_model, schema, prompt)
+        if cached is not None:
+            return cached
+    else:
+        key_raw = f"{chosen_model}|{schema.__name__}|{prompt}"
+        cache_key = hashlib.sha256(key_raw.encode("utf-8")).hexdigest()
+
+    client = _make_client(cfg)
+    result = _generate_structured(
+        client,
+        chosen_model,
+        prompt,
+        schema,
+        temperature=temperature,
+        max_retries=max_retries,
+    )
+    if not isinstance(result, schema):
+        result = schema.model_validate(result)
+
+    if use_cache:
+        with _CACHE_LOCK:
+            _write_cache_entry(
+                cache_key,
+                {
+                    "schema": schema.__name__,
+                    "model": chosen_model,
+                    "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                    "value": result.model_dump(mode="json"),
+                },
+            )
+
+    return result
 
 
 class GeminiNotConfiguredError(RuntimeError):
@@ -118,7 +244,6 @@ def label_journal_entries_by_month(
     if not journal_entries:
         return {}
 
-    client = _make_client(settings)
     by_month: dict[str, list[Evidence]] = defaultdict(list)
     for ev in journal_entries:
         mk = ev.timestamp.strftime("%Y-%m")
@@ -147,12 +272,11 @@ Do NOT compute any monthly average or aggregate. Label every single entry indivi
 Entries for {month}:
 {json.dumps(payload, indent=2)}
 """
-        resp: MonthlyJournalSignalsResponse = _generate_structured(
-            client,
-            settings.gemini_model,
+        resp: MonthlyJournalSignalsResponse = gemini_json(
             prompt,
             MonthlyJournalSignalsResponse,
             temperature=0.1,
+            settings=settings,
         )
         for sig in resp.signals:
             if sig.evidence_id not in valid_ids:
@@ -275,9 +399,7 @@ def synthesize_insights(
     gaps: list[Gap],
     evidences: list[Evidence],
 ) -> list[RawInsight]:
-    """Generate structured evidence-backed insights via Gemini."""
-    client = _make_client(settings)
-
+    """Generate structured evidence-backed insights via Gemini (cached)."""
     metrics_table = [
         {
             "month": m.month,
@@ -321,12 +443,11 @@ DETECTED UNRECORDED GAPS (do NOT invent activity inside these spans):
 EVIDENCE ITEMS (cite exact `id` values verbatim):
 {json.dumps(evidence_packet, indent=1)}
 """
-    resp: SynthesisResponse = _generate_structured(
-        client,
-        settings.gemini_model,
+    resp: SynthesisResponse = gemini_json(
         prompt,
         SynthesisResponse,
         temperature=0.2,
+        settings=settings,
     )
     return resp.insights
 
@@ -402,7 +523,6 @@ def verify_insight_citations(
     if not to_check:
         return kept_ids, dropped_ids, checks
 
-    client = _make_client(settings)
     chunks_payload = [
         {
             "evidence_id": ev.id,
@@ -430,12 +550,11 @@ EVIDENCE CHUNKS TO CHECK INDIVIDUALLY:
 """
     verdicts_by_id: dict[str, SupportCheckResult] = {}
     try:
-        batch_resp: BatchSupportCheckResponse = _generate_structured(
-            client,
-            settings.gemini_model,
+        batch_resp: BatchSupportCheckResponse = gemini_json(
             prompt,
             BatchSupportCheckResponse,
             temperature=0.0,
+            settings=settings,
         )
         for item in batch_resp.checks:
             verdicts_by_id[item.evidence_id] = SupportCheckResult(verdict=item.verdict, reason=item.reason)

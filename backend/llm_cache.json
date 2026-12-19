@@ -1,0 +1,391 @@
+{
+  "d442352c02cafb0fcaccdbd4cabf644be82429174028162880990bf60c19bbfa": {
+    "schema": "_AskLLMDraft",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T07:56:43Z",
+    "value": {
+      "answer": "Throughout the year, March, August, and September stood out as periods that drained you due to high calendar loads and depleted subjective energy. In March, despite journal entries perceiving the month as calm, metrics showed heavy calendar load with 2026-03.meeting_hours and low journal energy (2026-03.journal_avg_energy). August marked intense strain with heavy workload metrics including 2026-08.meeting_hours, 2026-08.late_evening_hours, and 2026-08.weekend_work_hours, coupled with very low subjective energy (2026-08.journal_avg_energy). September continued this drain with elevated metrics like 2026-09.meeting_hours, 2026-09.late_evening_hours, and 2026-09.weekend_work_hours alongside severely negative subjective energy (2026-09.journal_avg_energy). Note that June only has objective signals available as no journal entries were recorded.",
+      "cited_evidence_ids": [
+        "4f41381f-fcd1-49b3-bb68-9f47e4b58a70",
+        "4ac1bec0-f2e6-4b30-935d-fbcee48d7257",
+        "b3ff88a2-56b7-45e3-9e18-1cf7029c584a",
+        "a418d217-3f8e-4f35-bc94-7805846483ad",
+        "ad5f83a6-022f-4e5a-8af8-2dddf029533e",
+        "29655c04-dd4e-4e0b-952b-4acf1df49f5f",
+        "7e023daf-3c19-40d3-b7b8-a178f57aee86",
+        "f81120ce-347a-480a-973f-730f55cf503f",
+        "60e3905a-e132-46a1-a4c7-f36f485e09ab",
+        "191ea5ca-8da4-46fe-acc8-a0476e9ac187",
+        "a1e7bbf4-4192-430b-9da5-6b9a2f4a093c",
+        "eb38f660-9626-4785-b415-62af9cc1c610",
+        "bee206b1-45bd-4fc8-a05d-e722c6652824"
+      ],
+      "cited_metric_keys": [
+        "2026-03.meeting_hours",
+        "2026-03.journal_avg_energy",
+        "2026-08.meeting_hours",
+        "2026-08.late_evening_hours",
+        "2026-08.weekend_work_hours",
+        "2026-08.journal_avg_energy",
+        "2026-09.meeting_hours",
+        "2026-09.late_evening_hours",
+        "2026-09.weekend_work_hours",
+        "2026-09.journal_avg_energy"
+      ],
+      "caveats": [
+        "June 2026 has an unrecorded personal gap with no journal entries for 33 consecutive days."
+      ],
+      "related_insight_ids": [
+        "ins-mar-conflict",
+        "ins-aug-turning-point",
+        "ins-sep-conflict",
+        "ins-jun-blind-spot"
+      ]
+    }
+  },
+  "89412d3e62acabb5456393395cd0822dc33baecd7beeccdc9eba44598d6365d3": {
+    "schema": "BatchSupportCheckResponse",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T07:56:47Z",
+    "value": {
+      "checks": [
+        {
+          "evidence_id": "4f41381f-fcd1-49b3-bb68-9f47e4b58a70",
+          "verdict": "supports",
+          "reason": "The chunk supports the mention of low journal energy and a perception of a calm month in March."
+        },
+        {
+          "evidence_id": "4ac1bec0-f2e6-4b30-935d-fbcee48d7257",
+          "verdict": "supports",
+          "reason": "The chunk supports the intense strain and late-night work described for August."
+        },
+        {
+          "evidence_id": "b3ff88a2-56b7-45e3-9e18-1cf7029c584a",
+          "verdict": "supports",
+          "reason": "The chunk supports the severely negative and depleted subjective energy described for September."
+        },
+        {
+          "evidence_id": "a418d217-3f8e-4f35-bc94-7805846483ad",
+          "verdict": "supports",
+          "reason": "The chunk supports the low subjective energy and sense of a calm work environment in March."
+        },
+        {
+          "evidence_id": "ad5f83a6-022f-4e5a-8af8-2dddf029533e",
+          "verdict": "supports",
+          "reason": "The chunk supports the journal entries perceiving March as calm with low clutter."
+        },
+        {
+          "evidence_id": "29655c04-dd4e-4e0b-952b-4acf1df49f5f",
+          "verdict": "supports",
+          "reason": "The chunk supports the weekend work hours metric referenced for August."
+        },
+        {
+          "evidence_id": "7e023daf-3c19-40d3-b7b8-a178f57aee86",
+          "verdict": "supports",
+          "reason": "The chunk supports the heavy weekend workload metrics noted in August."
+        },
+        {
+          "evidence_id": "f81120ce-347a-480a-973f-730f55cf503f",
+          "verdict": "supports",
+          "reason": "The chunk supports the weekend work hours metric referenced for September."
+        },
+        {
+          "evidence_id": "60e3905a-e132-46a1-a4c7-f36f485e09ab",
+          "verdict": "supports",
+          "reason": "The chunk supports the elevated weekend work hours metric for September."
+        },
+        {
+          "evidence_id": "191ea5ca-8da4-46fe-acc8-a0476e9ac187",
+          "verdict": "supports",
+          "reason": "The chunk supports the weekend work hours metric for August."
+        },
+        {
+          "evidence_id": "a1e7bbf4-4192-430b-9da5-6b9a2f4a093c",
+          "verdict": "supports",
+          "reason": "The chunk supports the weekend work hours metric for September."
+        },
+        {
+          "evidence_id": "eb38f660-9626-4785-b415-62af9cc1c610",
+          "verdict": "supports",
+          "reason": "The chunk supports the low journal energy and light schedule perception in March."
+        },
+        {
+          "evidence_id": "bee206b1-45bd-4fc8-a05d-e722c6652824",
+          "verdict": "supports",
+          "reason": "The chunk supports the journal perception of March beginning as a calm month."
+        }
+      ]
+    }
+  },
+  "8298d60934d2bad1f5b5fb8068bcecf00ba72959cd598ba6c2b1886b14a08a57": {
+    "schema": "_RecomputedInsightLLM",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T07:56:50Z",
+    "value": {
+      "type": "turning_point",
+      "title": "August Planned Release Push and Workload",
+      "claim": "August marked a decisive turning point centered around a planned release push, driving high meeting hours, weekend work, and late-night war rooms.",
+      "cited_evidence_ids": [
+        "21654d2a-62df-4574-a42f-3a8b4c7549f9",
+        "30491639-6a4d-48dd-bca9-1b1956e198e1",
+        "f04c2c3b-e12b-4941-bfb3-00a20015616d",
+        "73ec560b-49ed-4047-ae2f-e43e63adafc7"
+      ],
+      "cited_metric_keys": [
+        "2026-08.meeting_hours",
+        "2026-08.late_evening_hours",
+        "2026-08.weekend_work_hours",
+        "2026-08.journal_avg_energy"
+      ]
+    }
+  },
+  "ce2fd58dfb7e6788c6ae77435099f4ec9953474843b0b3b94fb049a8c3f2f616": {
+    "schema": "_PlanLLMOutput",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T07:57:00Z",
+    "value": {
+      "summary": "Next year focuses on sustaining steady delivery without repeating the high-stress surges of March and August. By anchoring habits in realistic capacity and maintaining strict meeting guardrails, execution remains smooth and aligned with personal well-being.",
+      "items": [
+        {
+          "quarter": "Q1",
+          "kind": "goal",
+          "text": "Deliver foundational scope cleanly, maintaining the smooth pacing and clarity seen in early periods.",
+          "justification_insight_ids": [
+            "ins-jan-pattern"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 14.0,
+          "estimated_projects": 2
+        },
+        {
+          "quarter": "Q1",
+          "kind": "habit",
+          "text": "Maintain a regular journaling cadence on work-life balance to catch early signs of workload creep.",
+          "justification_insight_ids": [
+            "ins-jan-pattern"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 14.0,
+          "estimated_projects": 0
+        },
+        {
+          "quarter": "Q1",
+          "kind": "guardrail",
+          "text": "Verify calendar reality against perceived calm to prevent hidden meeting creep from expanding.",
+          "justification_insight_ids": [
+            "ins-mar-conflict"
+          ],
+          "risk_flag": "Meeting volume spike",
+          "estimated_meeting_hours_per_week": 15.0,
+          "estimated_projects": 0
+        },
+        {
+          "quarter": "Q2",
+          "kind": "goal",
+          "text": "Complete scheduled quarterly initiatives while keeping execution transparent and documented.",
+          "justification_insight_ids": [
+            "ins-jun-blind-spot"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 14.5,
+          "estimated_projects": 2
+        },
+        {
+          "quarter": "Q2",
+          "kind": "habit",
+          "text": "Log personal and professional updates weekly to eliminate unmonitored blind spots during busy sprints.",
+          "justification_insight_ids": [
+            "ins-jun-blind-spot"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 14.5,
+          "estimated_projects": 0
+        },
+        {
+          "quarter": "Q2",
+          "kind": "guardrail",
+          "text": "Cap weekly meeting hours to protect focus time during mid-year milestone pushes.",
+          "justification_insight_ids": [
+            "ins-mar-conflict"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 16.0,
+          "estimated_projects": 0
+        },
+        {
+          "quarter": "Q3",
+          "kind": "goal",
+          "text": "Execute major release targets strictly within standard hours, avoiding late-night war rooms.",
+          "justification_insight_ids": [
+            "ins-aug-turning-point"
+          ],
+          "risk_flag": "Potential burnout risk",
+          "estimated_meeting_hours_per_week": 18.0,
+          "estimated_projects": 2
+        },
+        {
+          "quarter": "Q3",
+          "kind": "habit",
+          "text": "Monitor emotional energy levels actively during post-launch phases to address fatigue early.",
+          "justification_insight_ids": [
+            "ins-sep-conflict"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 18.0,
+          "estimated_projects": 0
+        },
+        {
+          "quarter": "Q3",
+          "kind": "guardrail",
+          "text": "Prohibit weekend work and late-night extensions during release windows.",
+          "justification_insight_ids": [
+            "ins-aug-turning-point"
+          ],
+          "risk_flag": "Schedule pressure",
+          "estimated_meeting_hours_per_week": 18.0,
+          "estimated_projects": 0
+        },
+        {
+          "quarter": "Q4",
+          "kind": "goal",
+          "text": "Wrap up final prototypes and close out the annual cycle with stable deliverables.",
+          "justification_insight_ids": [
+            "ins-dec-pattern"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 13.0,
+          "estimated_projects": 2
+        },
+        {
+          "quarter": "Q4",
+          "kind": "habit",
+          "text": "Schedule restorative time off and maintain home office ergonomics to support ongoing mood and energy.",
+          "justification_insight_ids": [
+            "ins-oct-turning-point"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 13.0,
+          "estimated_projects": 0
+        },
+        {
+          "quarter": "Q4",
+          "kind": "guardrail",
+          "text": "Enforce personal boundaries consistently to ensure smooth year-end execution without exhaustion.",
+          "justification_insight_ids": [
+            "ins-nov-pattern"
+          ],
+          "risk_flag": null,
+          "estimated_meeting_hours_per_week": 13.0,
+          "estimated_projects": 0
+        }
+      ]
+    }
+  },
+  "b7c7fbc3cfcadccaf1ae860d07a5896135021c834ff22276cca0b66687c3ed97": {
+    "schema": "StoryDraftLLM",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T07:57:05Z",
+    "value": {
+      "title": "My Year in Review (Public Edition)",
+      "chapters": [
+        {
+          "season": "Winter",
+          "title": "A Strong Kickoff in January and February",
+          "narrative": "We began the year with intense focus, daily standups, and rigorous architecture reviews. The winter months set the tone for infrastructure reliability, deep collaboration, and laying solid technical foundations.",
+          "highlights": [
+            "Conducted daily engineering syncs and rollout updates.",
+            "Kicked off Atlas Auth v2 and On-Call Runbook Refresh projects.",
+            "Balanced quarterly roadmap planning with team mentorship."
+          ],
+          "cited_evidence_ids": [
+            "506a0121-7e40-4c3d-905b-77b4ba1daa77",
+            "1ecd35d7-6474-46a2-843e-403484daa2ee",
+            "68785e88-6fd2-4b42-80f8-bdd55b4fe147"
+          ]
+        },
+        {
+          "season": "Spring",
+          "title": "Scaling Up and Refining Workflows",
+          "narrative": "Spring brought a dramatic surge in meeting cadence and collaboration. We balanced complex stakeholder alignments with architecture reviews, code pairings, and continuous delivery.",
+          "highlights": [
+            "Navigated heavy meeting hours and high cross-functional collaboration.",
+            "Refined SLO reviews, alert triage, and security threat models.",
+            "Maintained steady project finishes through iterative sprints."
+          ],
+          "cited_evidence_ids": [
+            "172c7e9c-dd0c-46a4-9269-9bb7371fa1d4",
+            "821d6453-86ac-49ce-9112-cb7e8ed3aa32",
+            "806e903e-59b1-4f80-9c28-6351e9ce4f05"
+          ]
+        },
+        {
+          "season": "Summer",
+          "title": "Navigating Peak Demands",
+          "narrative": "Summer tested our resilience with a massive wave of meetings, late-evening hours, and weekend sprints. Despite the intense operational load, we drove critical projects across the finish line.",
+          "highlights": [
+            "Managed record-high meeting counts and evening triage sessions.",
+            "Delivered key project finishes amidst high seasonal workloads.",
+            "Leveraged long focus blocks when available to maintain momentum."
+          ],
+          "cited_evidence_ids": [
+            "7552c06a-8ecf-4f7a-b58a-d1bcbf9de2e4",
+            "87ce8527-8bd1-47a8-99c1-2ee53a893aee",
+            "fc0c8e56-601c-4804-afc7-c80717e5b592"
+          ]
+        },
+        {
+          "season": "Fall",
+          "title": "Sustaining Momentum into Year-End",
+          "narrative": "As the year wound down, fall offered a welcome return to balanced pacing. We focused on wrap-ups, stakeholder reviews, and preparing our systems for the final stretch of the calendar year.",
+          "highlights": [
+            "Rolled out new project starts and successful completions.",
+            "Stepped back into steady daily standups and regular architecture reviews.",
+            "Solidified team alignment for upcoming milestones."
+          ],
+          "cited_evidence_ids": [
+            "a7ee2e5f-02bf-474a-81d6-b3aeee3024da",
+            "b6319d16-5d67-4506-82e6-da761f67252a",
+            "27beed87-8c44-4e5d-96e7-3ecd0084e4f3"
+          ]
+        }
+      ],
+      "what_i_learned": [
+        "Consistent daily standups and regular alignment keep complex engineering projects moving forward.",
+        "High meeting volume requires conscious effort to protect focus time and prevent burnout.",
+        "Cross-team dependency management is vital during peak operational periods.",
+        "Balancing technical debt reduction with new feature starts yields long-term stability."
+      ]
+    }
+  },
+  "c4c27fce6653f98441c17ee3a6f9b8d1c5a1cd7f568099ce44e113b604f2bf5d": {
+    "schema": "StoryDraftLLM",
+    "model": "gemini-3.5-flash-lite",
+    "ts": "2026-12-19T07:58:26Z",
+    "value": {
+      "title": "My Year in Review (Public Edition)",
+      "chapters": [
+        {
+          "season": "Winter",
+          "title": "Laying the Groundwork",
+          "narrative": "The year began with a strong focus on team alignment, daily syncs, and diving straight into engineering roadmaps. We established clear priorities through collaborative planning sessions and architectural reviews.",
+          "highlights": [
+            "Kicked off foundational platform and auth improvements.",
+            "Maintained steady daily engineering standups and alignment.",
+            "Engaged in architecture reviews and threat modeling."
+          ],
+          "cited_evidence_ids": [
+            "506a0121-7e40-4c3d-905b-77b4ba1daa77",
+            "88e50fa6-6c02-423f-ba6b-688256a36998",
+            "4a2de53b-8349-4820-b1f1-eb90c4e0c1f7",
+            "1ecd35d7-6474-46a2-843e-403484daa2ee"
+          ]
+        }
+      ],
+      "what_i_learned": [
+        "Consistent daily alignment helps unblock complex engineering tasks early.",
+        "Regular architecture reviews ensure long-term system stability.",
+        "Prioritizing team mentorship fosters sustainable growth and reliability."
+      ]
+    }
+  }
+}

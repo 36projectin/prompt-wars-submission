@@ -120,6 +120,9 @@ export interface InsightItem {
   overlapping_gap_ids: string[];
   distinct_source_types: string[];
   supporting_count: number;
+  privacy_tier?: string | null;
+  effective_tier?: "private" | "team" | "public" | string;
+  effective_tier_reasons?: string[];
 }
 
 export interface InsightDetail extends InsightItem {

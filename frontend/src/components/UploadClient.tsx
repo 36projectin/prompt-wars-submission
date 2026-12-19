@@ -14,7 +14,7 @@ import {
   UploadCloud,
   X,
 } from "lucide-react";
-import { API_BASE, getRun, getStatus, loadDemo, uploadFiles } from "@/lib/api";
+import { getRun, getStatus, loadDemo, uploadFiles } from "@/lib/api";
 import type { AppStatus, PipelineRun } from "@/lib/types";
 
 const ALLOWED_EXTS = [".ics", ".csv", ".md", ".txt"];
@@ -79,7 +79,7 @@ export function UploadClient() {
           // Navigate shortly so user sees completion state
           setTimeout(() => {
             router.push("/dashboard");
-          }, 900);
+          }, 700);
         } else if (data.status === "failed") {
           cleanupStreams();
           setBusy(false);
@@ -87,42 +87,20 @@ export function UploadClient() {
         }
       };
 
-      // Try SSE first for live progress
-      try {
-        const es = new EventSource(`${API_BASE}/api/runs/${encodeURIComponent(runId)}/stream`);
-        sseRef.current = es;
-        es.onmessage = (evt) => {
-          try {
-            handleUpdate(JSON.parse(evt.data) as PipelineRun);
-          } catch {
-            // ignore parse hiccup
-          }
-        };
-        es.onerror = () => {
-          es.close();
-          sseRef.current = null;
-          // Graceful polling fallback
-          if (!pollRef.current) {
-            pollRef.current = setInterval(async () => {
-              try {
-                const updated = await getRun(runId);
-                handleUpdate(updated);
-              } catch {
-                // ignore transient network error
-              }
-            }, 900);
-          }
-        };
-      } catch {
-        pollRef.current = setInterval(async () => {
-          try {
-            const updated = await getRun(runId);
-            handleUpdate(updated);
-          } catch {
-            // ignore transient network error
-          }
-        }, 900);
-      }
+      const pollOnce = async () => {
+        try {
+          const updated = await getRun(runId);
+          handleUpdate(updated);
+        } catch {
+          // ignore transient network error
+        }
+      };
+
+      // Poll /api/runs/{id} (works reliably on serverless Vercel without SSE streaming)
+      void pollOnce();
+      pollRef.current = setInterval(() => {
+        void pollOnce();
+      }, 1500);
     },
     [cleanupStreams, router]
   );

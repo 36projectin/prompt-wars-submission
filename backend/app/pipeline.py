@@ -11,9 +11,12 @@ from typing import Any
 from sqlmodel import Session, delete, select
 
 from .config import Settings
+from .contracts import InsightVersion, MetricSource, Override, Story
 from .db import engine
+from .privacy import populate_metric_sources
 from .llm import (
     GeminiNotConfiguredError,
+    LLM_CACHE_PATH,
     label_journal_entries_by_month,
     synthesize_insights,
     verify_insight_citations,
@@ -68,6 +71,10 @@ def _update_run(
 
 def _clear_dataset(session: Session, dataset_id: str) -> None:
     """Replace a dataset cleanly when reloading/re-uploading a fresh review set."""
+    session.exec(delete(InsightVersion).where(InsightVersion.dataset_id == dataset_id))
+    session.exec(delete(Override).where(Override.dataset_id == dataset_id))
+    session.exec(delete(MetricSource).where(MetricSource.dataset_id == dataset_id))
+    session.exec(delete(Story).where(Story.dataset_id == dataset_id))
     session.exec(delete(InsightEvidenceLink).where(InsightEvidenceLink.dataset_id == dataset_id))
     session.exec(delete(Insight).where(Insight.dataset_id == dataset_id))
     session.exec(delete(Gap).where(Gap.dataset_id == dataset_id))
@@ -129,6 +136,7 @@ def _persist_metrics_and_gaps(
         gap_rows.append(grow)
 
     session.commit()
+    populate_metric_sources(session, dataset_id, evidences)
     return metric_rows, summary, gap_rows
 
 
@@ -219,7 +227,8 @@ def run_pipeline(
                 "insight_count": 0,
             }
 
-            if not settings.gemini_configured:
+            has_llm_cache = LLM_CACHE_PATH.exists() and LLM_CACHE_PATH.stat().st_size > 2
+            if not settings.gemini_configured and not has_llm_cache:
                 _update_run(
                     session,
                     run_id,

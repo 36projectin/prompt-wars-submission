@@ -1,5 +1,6 @@
 import type {
   AppStatus,
+  EvidenceItem,
   InsightDetail,
   InsightItem,
   MetricsResponse,
@@ -69,6 +70,10 @@ export function getInsights(filters?: {
 
 export function getInsightDetail(insightId: string): Promise<InsightDetail> {
   return fetchJson<InsightDetail>(`/api/insights/${encodeURIComponent(insightId)}`);
+}
+
+export function getEvidence(evidenceId: string): Promise<EvidenceItem> {
+  return fetchJson<EvidenceItem>(`/api/evidence/${encodeURIComponent(evidenceId)}`);
 }
 
 export function formatMonthShort(monthKey: string): string {
