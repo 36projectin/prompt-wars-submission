@@ -1,0 +1,20 @@
+date,project,event,status
+2026-01-12,Atlas Auth v2,start,started
+2026-01-26,API Rate Limiter,start,started
+2026-02-02,On-Call Runbook Refresh,start,started
+2026-02-27,API Rate Limiter,finish,completed
+2026-03-30,Atlas Auth v2,finish,completed
+2026-04-06,Observability Pipeline,start,started
+2026-04-17,On-Call Runbook Refresh,finish,completed
+2026-05-04,CareSync v3.0,start,started
+2026-06-19,Observability Pipeline,finish,completed
+2026-07-13,HIPAA Audit Prep,start,started
+2026-08-21,HIPAA Audit Prep,finish,completed
+2026-09-08,CareSync v3.0,finish,completed
+2026-09-14,Incident Postmortem Automation,start,started
+2026-09-21,Billing Ledger Refactor,start,started
+2026-10-09,Incident Postmortem Automation,finish,completed
+2026-10-19,Mobile Check-in Prototype,start,started
+2026-11-09,2027 Platform Roadmap,start,in_progress
+2026-11-20,Billing Ledger Refactor,finish,completed
+2026-12-11,Mobile Check-in Prototype,finish,completed
