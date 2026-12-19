@@ -77,12 +77,12 @@ export function TierToggle({
             }}
             className={[
               "inline-flex items-center gap-1 rounded-full font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-ink/40",
-              compact ? "px-2 py-0.5 text-[11px]" : "px-2.5 py-1 text-xs",
+              compact ? "px-1.5 py-0.5 text-[10px]" : "px-2.5 py-1 text-xs",
               active ? tier.activeClass : tier.inactiveClass,
               disabled ? "cursor-not-allowed" : "cursor-pointer",
             ].join(" ")}
           >
-            <Icon className={compact ? "h-3 w-3" : "h-3.5 w-3.5"} />
+            <Icon className={compact ? "h-2.5 w-2.5" : "h-3.5 w-3.5"} />
             <span>{tier.label}</span>
           </button>
         );

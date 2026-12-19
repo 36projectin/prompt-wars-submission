@@ -163,7 +163,7 @@ export function UploadClient() {
       <header className="mb-10 border-b border-rule pb-8">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">
-            Phase 1 · Evidence-Backed Reflection
+            GENAI YEAR-IN-REVIEW
           </span>
           {appStatus && (
             <span
@@ -192,6 +192,15 @@ export function UploadClient() {
           Every number is computed deterministically in Python, every gap is flagged as unrecorded,
           and every claim is checked against cited evidence.
         </p>
+
+        <div className="mt-5">
+          <Link
+            href="/demo"
+            className="inline-flex items-center gap-2 rounded-lg bg-ink px-5 py-2.5 text-sm font-semibold text-paper shadow-sm transition hover:bg-stone-800"
+          >
+            Start the 2-minute guided demo →
+          </Link>
+        </div>
 
         {appStatus?.has_data && !busy && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-3 text-sm">

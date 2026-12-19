@@ -625,9 +625,8 @@ export function DashboardClient() {
 
         {/* Ask-your-year side panel */}
         {askOpen && (
-          <aside className="xl:col-span-4">
-            <div className="sticky top-16">
-              <AskPanel
+          <aside className="self-start xl:sticky xl:top-20 xl:col-span-4">
+            <AskPanel
                 onOpenEvidenceId={handleOpenEvidenceId}
                 onOpenInsight={(id) => setDrawerInsightId(id)}
                 onChallengeInsight={(id, suggested) => {
@@ -641,7 +640,6 @@ export function DashboardClient() {
                   void refreshInsights();
                 }}
               />
-            </div>
           </aside>
         )}
       </div>

@@ -19,9 +19,20 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${fraunces.variable} ${jetbrains.variable}`}>
-      <body className="min-h-screen bg-paper font-sans text-ink">
+      <body className="flex min-h-screen flex-col bg-paper font-sans text-ink">
         <NavBar />
-        {children}
+        <div className="flex-1">{children}</div>
+        <footer className="mt-10 border-t border-rule px-5 py-4 text-center text-xs text-muted print:hidden">
+          Every insight cites evidence · thin evidence is labelled · private items never leave your story ·{" "}
+          <a
+            href="https://github.com/36projectin/prompt-wars-submission"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 transition hover:text-ink"
+          >
+            GitHub
+          </a>
+        </footer>
       </body>
     </html>
   );

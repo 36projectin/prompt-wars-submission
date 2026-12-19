@@ -193,6 +193,15 @@ async def _handle_gemini_missing(_request: Any, exc: GeminiNotConfiguredError) -
     )
 
 
+@app.get("/")
+def root() -> dict[str, str]:
+    return {
+        "service": "Year-in-Review Analyst API",
+        "frontend": "https://prompt-wars-submission-eight.vercel.app",
+        "health": "/api/health",
+    }
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     s = get_settings()

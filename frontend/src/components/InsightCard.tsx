@@ -5,12 +5,9 @@ import {
   Compass,
   EyeOff,
   FileSearch,
-  Globe,
-  Lock,
   MessageSquareWarning,
   Scale,
   TrendingUp,
-  Users,
 } from "lucide-react";
 import { formatMonthShort } from "@/lib/api";
 import type { InsightItem } from "@/lib/types";
@@ -65,18 +62,10 @@ const STRENGTH_META = {
   },
 } as const;
 
-const TIER_BADGE_META = {
-  private: { label: "Private", icon: Lock, className: "bg-rose-50 text-rose-800 border-rose-200" },
-  team: { label: "Team", icon: Users, className: "bg-amber-50 text-amber-800 border-amber-200" },
-  public: { label: "Public", icon: Globe, className: "bg-emerald-50 text-emerald-800 border-emerald-200" },
-} as const;
-
 export function InsightCard({ insight, onShowEvidence, onChallenge, onChangeTier }: InsightCardProps) {
   const tMeta = TYPE_META[insight.type] ?? TYPE_META.pattern;
   const sMeta = STRENGTH_META[insight.evidence_strength] ?? STRENGTH_META.Thin;
-  const effTier = (insight.effective_tier || "team").toLowerCase() as keyof typeof TIER_BADGE_META;
-  const tierMeta = TIER_BADGE_META[effTier] ?? TIER_BADGE_META.team;
-  const TierIcon = tierMeta.icon;
+  const effTier = (insight.effective_tier || "team").toLowerCase();
   const TypeIcon = tMeta.icon;
   const isThin = insight.evidence_strength === "Thin";
 
@@ -108,21 +97,12 @@ export function InsightCard({ insight, onShowEvidence, onChallenge, onChangeTier
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              title={(insight.effective_tier_reasons ?? []).join(" · ") || `Effective tier: ${tierMeta.label}`}
-              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${tierMeta.className}`}
-            >
-              <TierIcon className="h-2.5 w-2.5" />
-              {tierMeta.label}
-            </span>
-            <span
-              title={insight.strength_reason}
-              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${sMeta.className}`}
-            >
-              {sMeta.label}
-            </span>
-          </div>
+          <span
+            title={insight.strength_reason}
+            className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${sMeta.className}`}
+          >
+            {sMeta.label}
+          </span>
         </div>
 
         {/* Title & claim */}
@@ -186,7 +166,7 @@ export function InsightCard({ insight, onShowEvidence, onChallenge, onChangeTier
             <TierToggle
               compact
               value={effTier}
-              title="Set this insight's own privacy tier (effective tier stays most restrictive)"
+              title={(insight.effective_tier_reasons ?? []).join(" · ") || "Set this insight's privacy tier (effective tier stays most restrictive)"}
               onChange={(tier) => onChangeTier(insight.id, tier)}
             />
           )}
